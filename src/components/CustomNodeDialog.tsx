@@ -71,25 +71,12 @@ export function CustomNodeDialog({ onClose, existingCategories, editing }: Custo
       role="dialog"
       aria-modal="true"
       aria-label="新建自定义体验"
-      style={{
-        position: 'fixed',
-        inset: 0,
-        background: 'rgba(0,0,0,.55)',
-        zIndex: 60,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 16,
-      }}
+      className="custom-dialog"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <form
-        className="side-panel"
-        style={{ width: 'min(440px, 100%)', maxHeight: '90vh', borderRadius: 6, position: 'relative', border: '1px solid var(--rule)' }}
-        onSubmit={submit}
-      >
+      <form className="custom-dialog__form" onSubmit={submit}>
         <div className="drawer-head">
           <div className="drawer-head__title">
             <h2>{editing ? '编辑自定义体验' : '新建自定义体验'}</h2>
@@ -99,7 +86,7 @@ export function CustomNodeDialog({ onClose, existingCategories, editing }: Custo
             ×
           </button>
         </div>
-        <div className="side-panel__body">
+        <div className="custom-dialog__body">
           <div className="field">
             <label htmlFor="cn-name">名称 *</label>
             <input id="cn-name" value={name} maxLength={40} onChange={(e) => setName(e.target.value)} placeholder="例如：半夜去天台看流星" />
@@ -172,7 +159,7 @@ export function CustomNodeDialog({ onClose, existingCategories, editing }: Custo
               </select>
             </div>
           </div>
-          <div className="row" style={{ justifyContent: 'flex-end' }}>
+          <div className="custom-dialog__foot">
             <button type="button" className="btn" onClick={onClose}>
               取消
             </button>

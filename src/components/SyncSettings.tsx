@@ -4,6 +4,7 @@ import { useVaultStore } from '../state/vaultStore';
 import { useSyncStore } from '../state/syncStore';
 import { useUiStore } from '../state/uiStore';
 import { exportSnapshot, parseImport, applyImport, type ImportMode } from '../storage/exportImport';
+import { credentialFingerprint } from '../sync/fingerprint';
 
 /**
  * 设置面板：同步配置、导入导出、冲突日志、隐私说明。
@@ -14,22 +15,26 @@ export function SettingsPanel() {
   const replaceSnapshot = useVaultStore((s) => s.replaceSnapshot);
   const updateSync = useVaultStore((s) => s.updateSync);
   const pushToast = useUiStore((s) => s.pushToast);
-  const { busy, phase, message, conflicts } = useSyncStore();
+  const { busy, phase, message, conflicts, verify } = useSyncStore();
 
   const [token, setToken] = useState('');
   const [passphrase, setPassphrase] = useState('');
   const [gistId, setGistId] = useState(snapshot?.sync?.gistId ?? '');
   const [hasToken, setHasToken] = useState(false);
   const [hasPassphrase, setHasPassphrase] = useState(false);
+  const [tokenFp, setTokenFp] = useState('—');
+  const [passFp, setPassFp] = useState('—');
   const fileRef = useRef<HTMLInputElement | null>(null);
   const [importMode, setImportMode] = useState<ImportMode>('merge');
 
   const secretsStore = deviceSecretsStore;
 
   useEffect(() => {
-    void secretsStore.load().then((s: DeviceSecrets) => {
+    void secretsStore.load().then(async (s: DeviceSecrets) => {
       setHasToken(Boolean(s.token));
       setHasPassphrase(Boolean(s.passphrase));
+      setTokenFp(await credentialFingerprint(s.token ?? ''));
+      setPassFp(await credentialFingerprint(s.passphrase ?? ''));
     });
   }, [secretsStore]);
 
@@ -48,6 +53,8 @@ export function SettingsPanel() {
     setPassphrase('');
     setHasToken(Boolean(next.token));
     setHasPassphrase(Boolean(next.passphrase));
+    setTokenFp(await credentialFingerprint(next.token ?? ''));
+    setPassFp(await credentialFingerprint(next.passphrase ?? ''));
     pushToast('success', '凭据已保存在本机（不会进导出/同步）');
   }
 
@@ -55,6 +62,8 @@ export function SettingsPanel() {
     await secretsStore.clear();
     setHasToken(false);
     setHasPassphrase(false);
+    setTokenFp('—');
+    setPassFp('—');
     pushToast('info', '已清除本机凭据');
   }
 
@@ -77,8 +86,8 @@ export function SettingsPanel() {
     }
   }
 
-  /** 点「立即同步」时，把屏幕上刚填的凭据/编号一并保存，避免忘了点保存按钮 */
-  async function handleSyncNow() {
+  /** 把屏幕上刚填的令牌/密码/编号一并落盘，避免忘了点保存按钮（同步与自检共用） */
+  async function persistDraft(): Promise<boolean> {
     const typedToken = token.trim();
     const typedPass = passphrase;
     if (typedToken || typedPass) {
@@ -89,21 +98,36 @@ export function SettingsPanel() {
       };
       if (next.passphrase && next.passphrase.length < 8) {
         pushToast('error', '同步密码至少 8 位');
-        return;
+        return false;
       }
       await secretsStore.save(next);
       setToken('');
       setPassphrase('');
       setHasToken(Boolean(next.token));
       setHasPassphrase(Boolean(next.passphrase));
+      setTokenFp(await credentialFingerprint(next.token ?? ''));
+      setPassFp(await credentialFingerprint(next.passphrase ?? ''));
     }
     const trimmedGist = gistId.trim();
     if (trimmedGist !== (snapshot?.sync?.gistId ?? '')) {
       updateSync({ gistId: trimmedGist || undefined });
     }
+    return true;
+  }
+
+  /** 点「立即同步」时，把屏幕上刚填的凭据/编号一并保存 */
+  async function handleSyncNow() {
+    if (!(await persistDraft())) return;
     await useSyncStore.getState().syncNow();
     // 首次同步会在远端创建 Gist；编号回填到输入框，方便复制到另一台设备
     setGistId(useVaultStore.getState().snapshot?.sync?.gistId ?? '');
+  }
+
+  /** 只读自检：不写远端，只验证令牌/密码/编号是否能对上同一个远端。
+   *  之前必须先保存屏幕上刚输入的编号与凭据，否则「检查连接」读不到草稿 */
+  async function handleVerify() {
+    if (!(await persistDraft())) return;
+    await useSyncStore.getState().verifyConnection();
   }
 
   function handleExport() {
@@ -155,10 +179,20 @@ export function SettingsPanel() {
       <div className="field">
         <label htmlFor="sync-token">同步令牌 {hasToken ? '（已保存）' : ''}</label>
         <input id="sync-token" type="password" value={token} onChange={(e) => setToken(e.target.value)} placeholder="只保存在本机，不会上传" autoComplete="off" />
+        {hasToken && (
+          <span className="field__hint">
+            本机已存令牌指纹：<code className="fp">{tokenFp}</code>（手机上也应显示同一串，说明填的是同一个令牌）
+          </span>
+        )}
       </div>
       <div className="field">
         <label htmlFor="sync-pass">同步密码 {hasPassphrase ? '（已保存）' : ''}</label>
         <input id="sync-pass" type="password" value={passphrase} onChange={(e) => setPassphrase(e.target.value)} placeholder="至少 8 位，用于加密你的星图" autoComplete="off" />
+        {hasPassphrase && (
+          <span className="field__hint">
+            本机已存密码指纹：<code className="fp">{passFp}</code>（两台设备必须一致；不一致就会解密失败）
+          </span>
+        )}
       </div>
       <div className="field">
         <label htmlFor="sync-gist">同步编号（首次留空，同步后自动创建）</label>
@@ -183,6 +217,14 @@ export function SettingsPanel() {
         <button className="btn btn--primary" disabled={busy} onClick={() => void handleSyncNow()}>
           {busy ? '同步中…' : '立即同步'}
         </button>
+        <button
+          className="btn"
+          data-testid="verify-sync"
+          disabled={verify.phase === 'checking'}
+          onClick={() => void handleVerify()}
+        >
+          {verify.phase === 'checking' ? '检查中…' : '检查连接'}
+        </button>
         <label className="row" style={{ fontSize: 12, color: 'var(--text-2)' }}>
           <input
             type="checkbox"
@@ -192,6 +234,15 @@ export function SettingsPanel() {
           打开时自动拉取
         </label>
       </div>
+      {verify.message && (
+        <p
+          data-testid="verify-result"
+          className={`verify-line ${verify.phase === 'error' ? 'verify-line--error' : verify.phase === 'ok' ? 'verify-line--ok' : ''}`}
+          role="status"
+        >
+          {verify.message}
+        </p>
+      )}
       <details className="sync-help">
         <summary>手机怎么连上同一个夜空？</summary>
         <ol>
@@ -201,6 +252,10 @@ export function SettingsPanel() {
           <li>之后勾选「打开时自动拉取」：打开 App 自动取最新；改动后由你在设置里点「立即同步」上传。</li>
         </ol>
         <p>令牌和同步密码只存在本机；同步密码不能忘，忘了就读不回已加密的远端数据。</p>
+        <p>
+          不确定两台设备是不是同一套配置？两台都点「检查连接」：都显示「连接正常」且远端记录数一致，就说明通了；
+          再对照「令牌指纹」「密码指纹」两串短码，两台一样才算填对。
+        </p>
       </details>
       {message && (
         <p style={{ fontSize: 12, color: phase === 'error' ? 'var(--danger)' : 'var(--text-2)' }} role="status">

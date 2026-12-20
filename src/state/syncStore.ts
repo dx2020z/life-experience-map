@@ -1,4 +1,4 @@
-﻿import { create } from 'zustand';
+import { create } from 'zustand';
 import type { SyncAdapter, EncryptedEnvelope } from '../sync/SyncAdapter';
 import { decryptJson, encryptJson } from '../sync/crypto';
 import { GistAdapter } from '../sync/GistAdapter';
@@ -17,16 +17,20 @@ import type { VaultSnapshot } from '../core/types';
  */
 
 export type SyncPhase = 'idle' | 'syncing' | 'ok' | 'error';
+export type VerifyPhase = 'idle' | 'checking' | 'ok' | 'error';
 
 interface SyncState {
   phase: SyncPhase;
   message: string | null;
   busy: boolean;
   autoPullTried: boolean;
+  /** 「检查连接」的结果（只读校验：令牌有效、密码可解密、编号可达、远端有多少数据） */
+  verify: { phase: VerifyPhase; message: string | null };
   /** 由同步流程写入的冲突日志（仅本机内存） */
   conflicts: Array<{ nodeId: string; kind: 'record' | 'customNode'; localUpdatedAt: string; remoteUpdatedAt: string; winner: 'local' | 'remote'; at: string }>;
   syncNow: () => Promise<void>;
   pullOnly: () => Promise<void>;
+  verifyConnection: () => Promise<void>;
   clearError: () => void;
 }
 
@@ -48,9 +52,52 @@ export const useSyncStore = create<SyncState>((set) => ({
   message: null,
   busy: false,
   autoPullTried: false,
+  verify: { phase: 'idle', message: null },
   conflicts: [],
 
   clearError: () => set({ phase: 'idle', message: null }),
+
+  verifyConnection: async () => {
+    const secrets = await getSecretsStore().load();
+    if (!secrets.token) {
+      set({ verify: { phase: 'error', message: '还没有填写并保存同步令牌' } });
+      return;
+    }
+    if (!secrets.passphrase) {
+      set({ verify: { phase: 'error', message: '还没有填写并保存同步密码' } });
+      return;
+    }
+    const vault = useVaultStore.getState().snapshot;
+    const gistId = vault?.sync?.gistId;
+    if (!gistId) {
+      set({ verify: { phase: 'error', message: '还没有同步编号：先点「立即同步」创建一次，编号会出现在输入框里' } });
+      return;
+    }
+    set({ verify: { phase: 'checking', message: '正在检查连接…' } });
+    try {
+      const adapter = makeAdapter(secrets.token, gistId);
+      const envelope = await adapter.pull();
+      if (!envelope) {
+        set({ verify: { phase: 'ok', message: '连接正常：令牌和编号都能用，但远端还没有数据文件；点「立即同步」上传一次即可' } });
+        return;
+      }
+      const remote = await decryptJson<unknown>(envelope, secrets.passphrase);
+      const parsed = parseRemote(remote);
+      if (!parsed) throw new Error('远端数据格式不正确');
+      const rLive = Object.values(parsed.records).filter((r) => !r.deletedAt).length;
+      const rCustom = Object.values(parsed.customNodes).filter((c) => !c.deletedAt).length;
+      const lLive = vault ? Object.values(vault.records).filter((r) => !r.deletedAt).length : 0;
+      set({
+        verify: {
+          phase: 'ok',
+          message: `连接正常：令牌有效、密码正确、编号可达；远端 ${rLive} 条记录 / ${rCustom} 个自建体验，本机 ${lLive} 条记录`,
+        },
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '检查失败';
+      set({ verify: { phase: 'error', message: msg } });
+    }
+  },
 
   pullOnly: async () => {
     if (useSyncStore.getState().busy) return;

@@ -1,4 +1,4 @@
-﻿import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
 /**
  * 主流程 E2E：
@@ -61,6 +61,39 @@ test.describe('人生体验星图 主流程', () => {
     await expect(page.getByRole('navigation', { name: '底部导航' })).toBeVisible();
     await page.getByRole('button', { name: '列表', exact: true }).click();
     await expect(page.getByTestId('list-view')).toBeVisible();
+  });
+
+  test('新建体验弹窗在桌面和手机上都可见并可创建', async ({ page }) => {
+    await page.goto('/');
+    // 桌面
+    await page.getByRole('button', { name: '+ 新建体验', exact: true }).click();
+    const form = page.locator('.custom-dialog__form');
+    await expect(form).toBeVisible();
+    const desktopBox = await form.boundingBox();
+    expect(desktopBox?.width ?? 0).toBeGreaterThan(300);
+    await page.getByRole('button', { name: '取消', exact: true }).click();
+    // 手机宽度：弹窗不能被 .side-panel 规则隐藏
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.getByRole('button', { name: '+ 新建体验', exact: true }).click();
+    await expect(form).toBeVisible();
+    const mobileBox = await form.boundingBox();
+    expect(mobileBox?.height ?? 0).toBeGreaterThan(300);
+    await page.locator('#cn-name').fill('夜间看流星');
+    await page.getByRole('button', { name: '创建', exact: true }).click();
+    await expect(page.locator('.custom-dialog')).toHaveCount(0);
+    await expect(page.locator('[data-testid^="node-custom:"]')).toHaveCount(1);
+  });
+
+  test('同步设置里有「检查连接」和凭据指纹，检查无编号时给出提示', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: '设置', exact: true }).click();
+    await expect(page.getByTestId('verify-sync')).toBeVisible();
+    await page.locator('#sync-token').fill('ghp_example_token_for_ui_check_000000');
+    await page.locator('#sync-pass').fill('example-passphrase-123');
+    await page.getByRole('button', { name: '保存本机凭据', exact: true }).click();
+    await expect(page.locator('.fp').first()).toHaveText(/^[0-9a-f]{8}$/);
+    await page.getByTestId('verify-sync').click();
+    await expect(page.getByTestId('verify-result')).toContainText('还没有同步编号');
   });
 
   test('未配置同步时零 GitHub 请求', async ({ page }) => {
