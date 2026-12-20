@@ -1,0 +1,9296 @@
+{
+  "schemaVersion": 1,
+  "nodes": [
+    {
+      "id": "exp.nature.stargazing",
+      "name": "观星",
+      "summary": "在光污染少的地方辨认星座与银河",
+      "categoryPath": [
+        "自然与户外",
+        "观星观天"
+      ],
+      "tags": [
+        "星空",
+        "露营",
+        "夜晚"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 1,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.nature.meteor-shower",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.desert-stargazing-trip",
+          "weight": 0.7
+        },
+        {
+          "type": "similar",
+          "target": "exp.city.planetarium",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.meteor-shower",
+      "name": "流星雨守夜",
+      "summary": "找个晴夜守在暗处看流星划过并许愿",
+      "categoryPath": [
+        "自然与户外",
+        "观星观天"
+      ],
+      "tags": [
+        "流星",
+        "守夜",
+        "许愿"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 1,
+        "social": 1,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.stargazing",
+          "weight": 0.9
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.desert-stargazing-trip",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.sunrise-watch",
+      "name": "看日出",
+      "summary": "摸黑到山顶或海边等第一缕阳光跃出地平线",
+      "categoryPath": [
+        "自然与户外",
+        "天象时刻"
+      ],
+      "tags": [
+        "日出",
+        "早起",
+        "山海"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.sunset-beach",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.summit-climb",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.sunset-beach",
+      "name": "海边看日落",
+      "summary": "坐在沙滩上听浪看太阳一点点沉进海里",
+      "categoryPath": [
+        "自然与户外",
+        "天象时刻"
+      ],
+      "tags": [
+        "日落",
+        "海边",
+        "散步"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 0,
+        "social": 1,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.sunrise-watch",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.beachcombing",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.forest-hike",
+      "name": "森林徒步",
+      "summary": "沿林间步道走上半天，听鸟叫踩落叶",
+      "categoryPath": [
+        "自然与户外",
+        "山野行走"
+      ],
+      "tags": [
+        "徒步",
+        "森林",
+        "负氧离子"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 3,
+        "social": 1,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "mixed"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.multi-day-trek",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.birdwatching",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.camping-night",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.summit-climb",
+      "name": "登顶一座山",
+      "summary": "用双脚爬到一座山的山顶，把风景踩在脚下",
+      "categoryPath": [
+        "自然与户外",
+        "山野行走"
+      ],
+      "tags": [
+        "登山",
+        "山顶",
+        "挑战"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 4,
+        "energy": 4,
+        "social": 2,
+        "risk": 2,
+        "setting": "outdoor",
+        "ageRange": "mixed"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.travel.snow-mountain-trip",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.sport.multi-day-trek",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.sunrise-watch",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.park-picnic",
+      "name": "公园野餐",
+      "summary": "铺块格子布，带三明治水果在草地上吃一顿",
+      "categoryPath": [
+        "自然与户外",
+        "户外休闲"
+      ],
+      "tags": [
+        "野餐",
+        "草地",
+        "周末"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.cherry-blossom",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.social.host-dinner",
+          "weight": 0.5
+        },
+        {
+          "type": "similar",
+          "target": "exp.city.city-park-stroll",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.firefly-night",
+      "name": "看萤火虫",
+      "summary": "夏夜去溪边树林等萤火虫亮起，不惊扰不捕捉",
+      "categoryPath": [
+        "自然与户外",
+        "户外休闲"
+      ],
+      "tags": [
+        "萤火虫",
+        "夏夜",
+        "自然"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 0,
+        "social": 1,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.stargazing",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.camping-night",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.cherry-blossom",
+      "name": "赏樱花",
+      "summary": "春天在花树下走一圈，看花瓣落满肩头",
+      "categoryPath": [
+        "自然与户外",
+        "季节风物"
+      ],
+      "tags": [
+        "春天",
+        "赏花",
+        "散步"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.park-picnic",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.street-photography",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.beachcombing",
+      "name": "赶海拾贝",
+      "summary": "退潮时去滩涂翻石头找小螃蟹和贝壳",
+      "categoryPath": [
+        "自然与户外",
+        "季节风物"
+      ],
+      "tags": [
+        "赶海",
+        "海边",
+        "潮汐"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.whale-watching",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.sunset-beach",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.birdwatching",
+      "name": "观鸟入门",
+      "summary": "带副望远镜去湿地公园，安静记录遇见的鸟",
+      "categoryPath": [
+        "自然与户外",
+        "自然观察"
+      ],
+      "tags": [
+        "观鸟",
+        "望远镜",
+        "湿地"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.botanical-garden",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.forest-hike",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.whale-watching",
+      "name": "观鲸",
+      "summary": "乘船出海等鲸鱼浮出水面喷水的那一刻",
+      "categoryPath": [
+        "自然与户外",
+        "自然观察"
+      ],
+      "tags": [
+        "海洋",
+        "鲸鱼",
+        "出海"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 3,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.travel.dolphin-boat-trip",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.adventure.scuba-diving",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.camping-night",
+      "name": "露营过夜",
+      "summary": "搭好帐篷在野外睡一晚，听风声虫鸣入眠",
+      "categoryPath": [
+        "自然与户外",
+        "露营野趣"
+      ],
+      "tags": [
+        "露营",
+        "帐篷",
+        "过夜"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 3,
+        "energy": 2,
+        "social": 2,
+        "risk": 2,
+        "setting": "outdoor",
+        "ageRange": "mixed"
+      },
+      "relations": [
+        {
+          "type": "complement",
+          "target": "exp.nature.stargazing",
+          "weight": 0.7
+        },
+        {
+          "type": "similar",
+          "target": "exp.sport.multi-day-trek",
+          "weight": 0.6
+        },
+        {
+          "type": "prerequisite",
+          "target": "exp.adventure.wilderness-survival",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.rock-climbing-intro",
+      "name": "攀岩体验",
+      "summary": "在室内岩馆或教练保护下第一次攀上岩壁",
+      "categoryPath": [
+        "自然与户外",
+        "山野行走"
+      ],
+      "tags": [
+        "攀岩",
+        "岩馆",
+        "力量"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 3,
+        "social": 1,
+        "risk": 2,
+        "setting": "both",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.ice-climbing-intro",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.sport.strength-program",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.sport.obstacle-race",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.stream-trekking",
+      "name": "溪边溯溪",
+      "summary": "沿清凉溪流逆流而上，踩石头蹚水，注意安全量力而行",
+      "categoryPath": [
+        "自然与户外",
+        "山野行走"
+      ],
+      "tags": [
+        "溯溪",
+        "溪流",
+        "夏天"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 3,
+        "social": 2,
+        "risk": 3,
+        "setting": "outdoor",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.forest-hike",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.adventure.whitewater-rafting",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.lake-cycling",
+      "name": "骑行环湖",
+      "summary": "租辆自行车沿湖骑一整圈，风一直吹在脸上",
+      "categoryPath": [
+        "自然与户外",
+        "户外休闲"
+      ],
+      "tags": [
+        "骑行",
+        "环湖",
+        "运动"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 3,
+        "social": 1,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.century-ride",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.park-picnic",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.botanical-garden",
+      "name": "植物园认植物",
+      "summary": "逛植物园把不认识的植物一个个查明白",
+      "categoryPath": [
+        "自然与户外",
+        "自然观察"
+      ],
+      "tags": [
+        "植物",
+        "科普",
+        "慢逛"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.birdwatching",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.city.museum-day",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.aurora-chase",
+      "name": "看极光",
+      "summary": "到高纬度地区守候夜空里舞动的极光",
+      "categoryPath": [
+        "自然与户外",
+        "天象时刻"
+      ],
+      "tags": [
+        "极光",
+        "极地",
+        "旅行"
+      ],
+      "dimensions": {
+        "cost": 5,
+        "time": 4,
+        "energy": 2,
+        "social": 1,
+        "risk": 2,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.stargazing",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.see-snow-north",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.petrichor-walk",
+      "name": "雨后闻泥土味",
+      "summary": "雨停后出门深吸一口潮湿泥土和青草的气味",
+      "categoryPath": [
+        "自然与户外",
+        "季节风物"
+      ],
+      "tags": [
+        "雨后",
+        "散步",
+        "嗅觉"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 0,
+        "social": 0,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.morning-walk",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.sunset-beach",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.nature.tree-hugging",
+      "name": "抱一棵大树",
+      "summary": "找棵老树张开手臂抱一会儿，感受树皮的纹理",
+      "categoryPath": [
+        "自然与户外",
+        "户外休闲"
+      ],
+      "tags": [
+        "树木",
+        "疗愈",
+        "独处"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 0,
+        "energy": 0,
+        "social": 0,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.quiet-park-sit",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.mindfulness-meditation",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.first-5k-run",
+      "name": "完成一次五公里跑",
+      "summary": "从零开始训练，连续跑完五公里不停下",
+      "categoryPath": [
+        "运动与挑战",
+        "耐力运动"
+      ],
+      "tags": [
+        "跑步",
+        "五公里",
+        "坚持"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 3,
+        "social": 1,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.sport.half-marathon",
+          "weight": 0.8
+        },
+        {
+          "type": "prerequisite",
+          "target": "exp.sport.triathlon-sprint",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.sport.strength-program",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.half-marathon",
+      "name": "跑一场半程马拉松",
+      "summary": "系统备赛三到四个月，站上起跑线跑完21公里",
+      "categoryPath": [
+        "运动与挑战",
+        "耐力运动"
+      ],
+      "tags": [
+        "马拉松",
+        "半马",
+        "备赛"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 4,
+        "energy": 5,
+        "social": 3,
+        "risk": 2,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.triathlon-sprint",
+          "weight": 0.7
+        },
+        {
+          "type": "similar",
+          "target": "exp.sport.century-ride",
+          "weight": 0.7
+        },
+        {
+          "type": "conflict",
+          "target": "exp.food.night-market-crawl",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.learn-to-swim",
+      "name": "学会游泳",
+      "summary": "从憋气漂浮到能独立游完一趟泳道",
+      "categoryPath": [
+        "运动与挑战",
+        "水上运动"
+      ],
+      "tags": [
+        "游泳",
+        "换气",
+        "水性"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 3,
+        "social": 1,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.sport.open-water-swim",
+          "weight": 0.9
+        },
+        {
+          "type": "prerequisite",
+          "target": "exp.sport.triathlon-sprint",
+          "weight": 0.7
+        },
+        {
+          "type": "similar",
+          "target": "exp.sport.surfing-intro",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.open-water-swim",
+      "name": "开放水域游泳",
+      "summary": "在专业教练带领下到湖泊或海湾游泳，注意安全量力而行",
+      "categoryPath": [
+        "运动与挑战",
+        "水上运动"
+      ],
+      "tags": [
+        "公开水域",
+        "海泳",
+        "耐力"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 4,
+        "social": 1,
+        "risk": 3,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "complement",
+          "target": "exp.adventure.scuba-diving",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.sport.triathlon-sprint",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.sport.surfing-intro",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.surfing-intro",
+      "name": "冲浪入门",
+      "summary": "在专业教练带领下第一次站上冲浪板滑行，量力而行",
+      "categoryPath": [
+        "运动与挑战",
+        "水上运动"
+      ],
+      "tags": [
+        "冲浪",
+        "海浪",
+        "平衡"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 4,
+        "social": 2,
+        "risk": 3,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "complement",
+          "target": "exp.adventure.scuba-diving",
+          "weight": 0.5
+        },
+        {
+          "type": "similar",
+          "target": "exp.sport.learn-skateboard",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.century-ride",
+      "name": "骑完百公里",
+      "summary": "一整天沿公路骑完100公里，屁股痛也值得",
+      "categoryPath": [
+        "运动与挑战",
+        "骑行运动"
+      ],
+      "tags": [
+        "骑行",
+        "百公里",
+        "耐力"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 5,
+        "energy": 5,
+        "social": 2,
+        "risk": 2,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.multi-day-trek",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.travel.island-roadtrip",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.yoga-class",
+      "name": "完成一次瑜伽课",
+      "summary": "跟着呼吸做完整套体式，体验身体被慢慢打开",
+      "categoryPath": [
+        "运动与挑战",
+        "身心练习"
+      ],
+      "tags": [
+        "瑜伽",
+        "柔韧",
+        "呼吸"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 2,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.mindfulness-meditation",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.sport.tai-chi-set",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.tai-chi-set",
+      "name": "学会一套太极拳",
+      "summary": "每天清晨练一遍，把动作和呼吸慢慢对上",
+      "categoryPath": [
+        "运动与挑战",
+        "身心练习"
+      ],
+      "tags": [
+        "太极",
+        "晨练",
+        "平衡"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 3,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "senior"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.yoga-class",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.morning-walk",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.strength-program",
+      "name": "完成一次力量训练计划",
+      "summary": "按计划练满八周，深蹲硬拉卧推都有进步",
+      "categoryPath": [
+        "运动与挑战",
+        "力量训练"
+      ],
+      "tags": [
+        "健身",
+        "力量",
+        "计划"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 4,
+        "social": 1,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.first-pullup",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.sport.first-5k-run",
+          "weight": 0.5
+        },
+        {
+          "type": "prerequisite",
+          "target": "exp.sport.obstacle-race",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.group-fitness-class",
+      "name": "参加一次健身团课",
+      "summary": "在音乐和口令里跟一群人流汗，被气氛推着坚持",
+      "categoryPath": [
+        "运动与挑战",
+        "力量训练"
+      ],
+      "tags": [
+        "团课",
+        "燃脂",
+        "氛围"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 4,
+        "social": 3,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.strength-program",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.sport.yoga-class",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.obstacle-race",
+      "name": "完成一场斯巴达障碍赛",
+      "summary": "爬绳翻墙趟泥水完成障碍赛，注意安全，量力而行",
+      "categoryPath": [
+        "运动与挑战",
+        "极限挑战"
+      ],
+      "tags": [
+        "障碍赛",
+        "泥水",
+        "意志"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 2,
+        "energy": 5,
+        "social": 2,
+        "risk": 3,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "complement",
+          "target": "exp.adventure.whitewater-rafting",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.sport.half-marathon",
+          "weight": 0.7
+        },
+        {
+          "type": "prerequisite",
+          "target": "exp.sport.triathlon-sprint",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.ice-climbing-intro",
+      "name": "体验室内攀冰",
+      "summary": "在专业教练指导下用冰镐冰爪攀上人工冰壁，注意安全",
+      "categoryPath": [
+        "运动与挑战",
+        "极限挑战"
+      ],
+      "tags": [
+        "攀冰",
+        "冰镐",
+        "力量"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 1,
+        "energy": 4,
+        "social": 1,
+        "risk": 3,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.rock-climbing-intro",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.snow-mountain-trip",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.multi-day-trek",
+      "name": "完成一次徒步穿越",
+      "summary": "背包装备连续多天走完一条徒步路线，量力而行注意安全",
+      "categoryPath": [
+        "运动与挑战",
+        "耐力运动"
+      ],
+      "tags": [
+        "徒步",
+        "穿越",
+        "露营"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 5,
+        "energy": 5,
+        "social": 2,
+        "risk": 3,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.travel.plateau-trek",
+          "weight": 0.7
+        },
+        {
+          "type": "prerequisite",
+          "target": "exp.adventure.wilderness-trek",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.camping-night",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.triathlon-sprint",
+      "name": "完成一次铁人三项",
+      "summary": "游泳、骑行、跑步连轴转，冲线时腿都在抖",
+      "categoryPath": [
+        "运动与挑战",
+        "耐力运动"
+      ],
+      "tags": [
+        "铁三",
+        "游泳",
+        "骑行",
+        "跑步"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 4,
+        "energy": 5,
+        "social": 2,
+        "risk": 2,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.half-marathon",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.sport.century-ride",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.learn-skateboard",
+      "name": "学会滑板",
+      "summary": "从推板滑行到能拐弯，摔几次就学会了",
+      "categoryPath": [
+        "运动与挑战",
+        "技巧运动"
+      ],
+      "tags": [
+        "滑板",
+        "平衡",
+        "街头"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 3,
+        "social": 1,
+        "risk": 2,
+        "setting": "outdoor",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.learn-skiing",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.sport.surfing-intro",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.learn-skiing",
+      "name": "学会滑雪",
+      "summary": "在初级道跟着教练学会犁式刹车和转弯",
+      "categoryPath": [
+        "运动与挑战",
+        "技巧运动"
+      ],
+      "tags": [
+        "滑雪",
+        "雪场",
+        "平衡"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 2,
+        "energy": 4,
+        "social": 1,
+        "risk": 2,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.learn-skateboard",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.see-snow-north",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.first-pullup",
+      "name": "完成一次引体向上",
+      "summary": "从悬垂到借力再到标准，终于拉起第一个",
+      "categoryPath": [
+        "运动与挑战",
+        "力量训练"
+      ],
+      "tags": [
+        "引体向上",
+        "自重",
+        "突破"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 3,
+        "social": 0,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.strength-program",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.sport.plank-challenge",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.sport.plank-challenge",
+      "name": "完成一次平板支撑挑战",
+      "summary": "每天多撑十秒，最后坚持满三分钟",
+      "categoryPath": [
+        "运动与挑战",
+        "力量训练"
+      ],
+      "tags": [
+        "核心",
+        "平板支撑",
+        "记录"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 2,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.first-pullup",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.sport.yoga-class",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.solo-trip",
+      "name": "独自旅行一次",
+      "summary": "一个人订票订房做攻略，在陌生城市待上几天",
+      "categoryPath": [
+        "旅行与远行",
+        "独自出发"
+      ],
+      "tags": [
+        "独行",
+        "自由",
+        "陌生城市"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 3,
+        "energy": 2,
+        "social": 0,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.travel.backpack-budget-trip",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.green-train-ride",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.green-train-ride",
+      "name": "坐一次绿皮火车",
+      "summary": "买张硬座票，看窗外的田野一站站后退",
+      "categoryPath": [
+        "旅行与远行",
+        "慢行交通"
+      ],
+      "tags": [
+        "绿皮车",
+        "火车",
+        "慢旅行"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.travel.sleeper-train",
+          "weight": 0.9
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.solo-trip",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.island-roadtrip",
+      "name": "自驾环岛",
+      "summary": "租车沿着海岸线开一圈，想停就停",
+      "categoryPath": [
+        "旅行与远行",
+        "自驾公路"
+      ],
+      "tags": [
+        "自驾",
+        "环岛",
+        "公路"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 4,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.travel.island-stay",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.sport.century-ride",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.grassland-horseback",
+      "name": "去草原骑马",
+      "summary": "在草原上骑一匹马慢慢走，听风从耳边过",
+      "categoryPath": [
+        "旅行与远行",
+        "远方风景"
+      ],
+      "tags": [
+        "草原",
+        "骑马",
+        "辽阔"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 2,
+        "energy": 3,
+        "social": 1,
+        "risk": 2,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.travel.desert-stargazing-trip",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.camping-night",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.plateau-trek",
+      "name": "徒步川西高原",
+      "summary": "沿高原公路一路向西看雪山草甸，量力而行注意安全",
+      "categoryPath": [
+        "旅行与远行",
+        "远方风景"
+      ],
+      "tags": [
+        "高原",
+        "长途",
+        "风景"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 5,
+        "energy": 5,
+        "social": 2,
+        "risk": 3,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.multi-day-trek",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.snow-mountain-trip",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.sleeper-train",
+      "name": "坐一次夜班卧铺",
+      "summary": "爬上卧铺铺好被子，听铁轨声摇着入睡",
+      "categoryPath": [
+        "旅行与远行",
+        "慢行交通"
+      ],
+      "tags": [
+        "卧铺",
+        "火车",
+        "夜行"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.travel.green-train-ride",
+          "weight": 0.9
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.solo-trip",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.backpack-budget-trip",
+      "name": "来一场背包穷游",
+      "summary": "背一个包住青旅吃路边摊，用最少的钱走最多地方",
+      "categoryPath": [
+        "旅行与远行",
+        "独自出发"
+      ],
+      "tags": [
+        "背包客",
+        "穷游",
+        "青旅"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 4,
+        "energy": 3,
+        "social": 2,
+        "risk": 2,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.travel.solo-trip",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.food.night-market-crawl",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.desert-stargazing-trip",
+      "name": "去沙漠看星星",
+      "summary": "在专业向导带领下深入沙漠营地过夜，注意安全量力而行",
+      "categoryPath": [
+        "旅行与远行",
+        "远方风景"
+      ],
+      "tags": [
+        "沙漠",
+        "星空",
+        "营地"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 3,
+        "energy": 3,
+        "social": 1,
+        "risk": 3,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "complement",
+          "target": "exp.nature.stargazing",
+          "weight": 0.7
+        },
+        {
+          "type": "similar",
+          "target": "exp.travel.grassland-horseback",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.dolphin-boat-trip",
+      "name": "乘船出海看海豚",
+      "summary": "坐船到近海，等一群海豚跟着船头跳跃",
+      "categoryPath": [
+        "旅行与远行",
+        "远方风景"
+      ],
+      "tags": [
+        "出海",
+        "海豚",
+        "船"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 2,
+        "energy": 1,
+        "social": 1,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.whale-watching",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.island-stay",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.snow-mountain-trip",
+      "name": "登上一座雪山",
+      "summary": "在专业向导带领下徒步到雪山营地，量力而行注意安全",
+      "categoryPath": [
+        "旅行与远行",
+        "远方风景"
+      ],
+      "tags": [
+        "雪山",
+        "徒步",
+        "向导"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 5,
+        "energy": 5,
+        "social": 2,
+        "risk": 4,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.travel.plateau-trek",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.sport.ice-climbing-intro",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.rainforest-trek",
+      "name": "去热带雨林徒步",
+      "summary": "跟着专业向导走进潮湿闷热的雨林，注意安全量力而行",
+      "categoryPath": [
+        "旅行与远行",
+        "远方风景"
+      ],
+      "tags": [
+        "雨林",
+        "探险",
+        "向导"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 3,
+        "energy": 4,
+        "social": 2,
+        "risk": 3,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.adventure.wilderness-trek",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.birdwatching",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.world-tour",
+      "name": "完成一次环球旅行",
+      "summary": "用一年时间走过几个大洲，把世界装进记忆",
+      "categoryPath": [
+        "旅行与远行",
+        "远方风景"
+      ],
+      "tags": [
+        "环球",
+        "长期旅行",
+        "世界"
+      ],
+      "dimensions": {
+        "cost": 5,
+        "time": 5,
+        "energy": 4,
+        "social": 2,
+        "risk": 2,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.travel.solo-trip",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.backpack-budget-trip",
+          "weight": 0.4
+        },
+        {
+          "type": "conflict",
+          "target": "exp.career.first-promotion",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.island-stay",
+      "name": "去海岛住一周",
+      "summary": "在一个小岛上住上一周，每天只有海和发呆",
+      "categoryPath": [
+        "旅行与远行",
+        "慢旅行"
+      ],
+      "tags": [
+        "海岛",
+        "度假",
+        "放空"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 4,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.travel.island-roadtrip",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.digital-detox",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.hot-air-balloon",
+      "name": "坐一次热气球",
+      "summary": "在清晨升空，从空中看地面慢慢变小",
+      "categoryPath": [
+        "旅行与远行",
+        "空中旅行"
+      ],
+      "tags": [
+        "热气球",
+        "升空",
+        "风景"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 2,
+        "energy": 1,
+        "social": 1,
+        "risk": 2,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.adventure.paragliding",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.sunrise-watch",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.see-snow-north",
+      "name": "去北方看雪",
+      "summary": "到北方小城踩第一场厚雪，听脚下咯吱响",
+      "categoryPath": [
+        "旅行与远行",
+        "季节旅行"
+      ],
+      "tags": [
+        "雪",
+        "北方",
+        "冬天"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 3,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.aurora-chase",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.sport.learn-skiing",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.travel.hometown-return",
+      "name": "重访童年故乡",
+      "summary": "回到小时候住的地方走一走，找找旧时的痕迹",
+      "categoryPath": [
+        "旅行与远行",
+        "怀旧之旅"
+      ],
+      "tags": [
+        "故乡",
+        "回忆",
+        "寻访"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 3,
+        "energy": 2,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.family.record-family-talk",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.time-capsule",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.social.reunion-with-old-friend",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.food.signature-dish",
+      "name": "学会做一道拿手菜",
+      "summary": "反复练习直到闭着眼也能做好一道菜",
+      "categoryPath": [
+        "美食与饮品",
+        "厨房入门"
+      ],
+      "tags": [
+        "做菜",
+        "拿手菜",
+        "练习"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.food.family-feast",
+          "weight": 0.7
+        },
+        {
+          "type": "similar",
+          "target": "exp.food.foreign-cuisine",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.food.make-dumplings",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.food.bake-bread",
+      "name": "烤一次面包",
+      "summary": "从揉面发酵到出炉，等一屋子麦香",
+      "categoryPath": [
+        "美食与饮品",
+        "烘焙"
+      ],
+      "tags": [
+        "面包",
+        "烘焙",
+        "发酵"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 3,
+        "social": 1,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.food.fruit-wine",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.food.pour-over-coffee",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.food.family-feast",
+      "name": "做一桌家宴",
+      "summary": "一个人张罗一桌菜，招待最亲的几个人",
+      "categoryPath": [
+        "美食与饮品",
+        "厨房入门"
+      ],
+      "tags": [
+        "家宴",
+        "待客",
+        "做菜"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 4,
+        "energy": 4,
+        "social": 4,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "complement",
+          "target": "exp.social.host-dinner",
+          "weight": 0.8
+        },
+        {
+          "type": "similar",
+          "target": "exp.food.hotpot-party",
+          "weight": 0.6
+        },
+        {
+          "type": "prerequisite",
+          "target": "exp.family.new-year-eve-dinner",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.food.make-dumplings",
+      "name": "包一次饺子",
+      "summary": "和面调馅擀皮，一家人围着桌子包",
+      "categoryPath": [
+        "美食与饮品",
+        "面食"
+      ],
+      "tags": [
+        "饺子",
+        "面食",
+        "团圆"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 2,
+        "social": 3,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.family.dumplings-with-parents",
+          "weight": 0.9
+        },
+        {
+          "type": "complement",
+          "target": "exp.food.signature-dish",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.food.pour-over-coffee",
+      "name": "手冲一杯精品咖啡",
+      "summary": "磨豆注水闷蒸，认真冲一杯有果酸的咖啡",
+      "categoryPath": [
+        "美食与饮品",
+        "饮品手作"
+      ],
+      "tags": [
+        "咖啡",
+        "手冲",
+        "器具"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.food.gongfu-tea",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.food.bake-bread",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.food.gongfu-tea",
+      "name": "学泡功夫茶",
+      "summary": "用盖碗一泡一泡地冲，看茶汤颜色变化",
+      "categoryPath": [
+        "美食与饮品",
+        "饮品手作"
+      ],
+      "tags": [
+        "茶",
+        "盖碗",
+        "慢生活"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 1,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.food.pour-over-coffee",
+          "weight": 0.7
+        },
+        {
+          "type": "similar",
+          "target": "exp.ritual.mindful-eating",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.food.fruit-wine",
+      "name": "自己酿一罐果酒",
+      "summary": "买新鲜水果加糖发酵，等上几个月开罐",
+      "categoryPath": [
+        "美食与饮品",
+        "酿造"
+      ],
+      "tags": [
+        "果酒",
+        "发酵",
+        "手作"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 1,
+        "social": 1,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.food.pickles",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.food.bake-bread",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.food.pickles",
+      "name": "做一罐泡菜",
+      "summary": "调好盐水把蔬菜码进罐子，等时间慢慢发酵",
+      "categoryPath": [
+        "美食与饮品",
+        "酿造"
+      ],
+      "tags": [
+        "泡菜",
+        "腌制",
+        "家常"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.food.fruit-wine",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.food.make-dumplings",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.food.night-market-crawl",
+      "name": "去夜市吃一圈",
+      "summary": "从街头吃到街尾，每样只点一份分着吃",
+      "categoryPath": [
+        "美食与饮品",
+        "觅食"
+      ],
+      "tags": [
+        "夜市",
+        "小吃",
+        "扫街"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 2,
+        "social": 3,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.food.wet-market-shopping",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.city.morning-market",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.food.solo-meal",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.food.wet-market-shopping",
+      "name": "去本地菜市场买菜",
+      "summary": "早起逛菜市场，和摊主聊两句挑最新鲜的菜",
+      "categoryPath": [
+        "美食与饮品",
+        "觅食"
+      ],
+      "tags": [
+        "菜市场",
+        "烟火气",
+        "买菜"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.city.morning-market",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.food.signature-dish",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.food.seasonal-taste",
+      "name": "吃一顿季节限定",
+      "summary": "赶在时令里吃一顿只有这几天才有的食材",
+      "categoryPath": [
+        "美食与饮品",
+        "觅食"
+      ],
+      "tags": [
+        "时令",
+        "限定",
+        "尝鲜"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.food.wet-market-shopping",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.solo-breakfast",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.food.foreign-cuisine",
+      "name": "学做一道异国料理",
+      "summary": "照着食谱复刻一道从没做过的外国菜",
+      "categoryPath": [
+        "美食与饮品",
+        "厨房入门"
+      ],
+      "tags": [
+        "异国菜",
+        "复刻",
+        "料理"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 3,
+        "social": 1,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.food.signature-dish",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.culture.international-food-fair",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.food.hotpot-party",
+      "name": "办一场火锅局",
+      "summary": "约上一群人围炉涮肉，边吃边聊到深夜",
+      "categoryPath": [
+        "美食与饮品",
+        "聚餐"
+      ],
+      "tags": [
+        "火锅",
+        "聚会",
+        "热闹"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 1,
+        "social": 4,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "complement",
+          "target": "exp.social.host-dinner",
+          "weight": 0.7
+        },
+        {
+          "type": "similar",
+          "target": "exp.food.family-feast",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.food.solo-meal",
+      "name": "认真吃一顿独食",
+      "summary": "一个人找家小馆子，不刷手机只专心吃饭",
+      "categoryPath": [
+        "美食与饮品",
+        "觅食"
+      ],
+      "tags": [
+        "独食",
+        "专注",
+        "小馆"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 0,
+        "social": 0,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.solo-breakfast",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.social.host-dinner",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.art.watercolor-painting",
+      "name": "画一幅水彩",
+      "summary": "调好颜色在纸上晕开，画下眼前的风景",
+      "categoryPath": [
+        "艺术与创作",
+        "绘画"
+      ],
+      "tags": [
+        "水彩",
+        "写生",
+        "色彩"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.oil-painting",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.sketch-basics",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.art.sketch-basics",
+      "name": "学素描打基础",
+      "summary": "从线条和石膏几何体开始，练一双会观察的眼睛",
+      "categoryPath": [
+        "艺术与创作",
+        "绘画"
+      ],
+      "tags": [
+        "素描",
+        "基础",
+        "观察"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 4,
+        "energy": 2,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.art.watercolor-painting",
+          "weight": 0.6
+        },
+        {
+          "type": "prerequisite",
+          "target": "exp.art.oil-painting",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.art.digital-painting",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.art.oil-painting",
+      "name": "完成一幅油画",
+      "summary": "在画布上层层叠色，等油画慢慢干透",
+      "categoryPath": [
+        "艺术与创作",
+        "绘画"
+      ],
+      "tags": [
+        "油画",
+        "画布",
+        "色彩"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 4,
+        "energy": 2,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.watercolor-painting",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.art-gallery-visit",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.art.pottery-wheel",
+      "name": "体验一次陶艺拉坯",
+      "summary": "坐在拉坯机前把一团泥拉成一只歪歪的碗",
+      "categoryPath": [
+        "艺术与创作",
+        "手工艺术"
+      ],
+      "tags": [
+        "陶艺",
+        "拉坯",
+        "泥巴"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.craft.homemade-soap",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.woodcut-print",
+          "weight": 0.5
+        },
+        {
+          "type": "similar",
+          "target": "exp.art.found-object-art",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.art.calligraphy-brush",
+      "name": "学写毛笔字",
+      "summary": "研墨铺纸，从横竖撇捺开始练字",
+      "categoryPath": [
+        "艺术与创作",
+        "书法"
+      ],
+      "tags": [
+        "书法",
+        "毛笔",
+        "练字"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 4,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.hand-copy-book",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.handwritten-letter",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.art.bullet-journal",
+      "name": "完成一本手账",
+      "summary": "用文字拼贴和涂鸦记录一整年的生活",
+      "categoryPath": [
+        "艺术与创作",
+        "手作记录"
+      ],
+      "tags": [
+        "手账",
+        "记录",
+        "拼贴"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 4,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.daily-journal",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.craft.photo-album",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.art.film-photography",
+      "name": "学会胶片摄影",
+      "summary": "用胶片机拍完一卷，冲扫出来等惊喜",
+      "categoryPath": [
+        "艺术与创作",
+        "摄影"
+      ],
+      "tags": [
+        "胶片",
+        "相机",
+        "等待"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.street-photography",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.craft.photo-album",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.art.street-photography",
+      "name": "完成一组街头摄影",
+      "summary": "带相机在老街走一下午，抓拍路人的瞬间",
+      "categoryPath": [
+        "艺术与创作",
+        "摄影"
+      ],
+      "tags": [
+        "街拍",
+        "扫街",
+        "相机"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.film-photography",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.city.old-street-walk",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.art.learn-an-instrument",
+      "name": "学一门乐器",
+      "summary": "从零开始学一样乐器，坚持到能弹一首完整的曲子",
+      "categoryPath": [
+        "艺术与创作",
+        "乐器"
+      ],
+      "tags": [
+        "乐器",
+        "练习",
+        "入门"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 5,
+        "energy": 3,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.learn-guitar",
+          "weight": 0.8
+        },
+        {
+          "type": "similar",
+          "target": "exp.music.learn-piano",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "exp.art.improv-theater",
+      "name": "尝试即兴表演",
+      "summary": "没有剧本，和伙伴在台上接着彼此的话演下去",
+      "categoryPath": [
+        "艺术与创作",
+        "舞台"
+      ],
+      "tags": [
+        "即兴",
+        "表演",
+        "反应"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 3,
+        "social": 4,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.open-mic",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.music.theater-play",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.art.bookbinding",
+      "name": "做一本手工书",
+      "summary": "穿线装订自己做的内页，做一本独一无二的书",
+      "categoryPath": [
+        "艺术与创作",
+        "手作记录"
+      ],
+      "tags": [
+        "装订",
+        "手工书",
+        "纸"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 2,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.craft.origami-advanced",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.handwritten-letter",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.art.write-a-song",
+      "name": "写一首歌",
+      "summary": "把心里的话写成词，再配上一段旋律",
+      "categoryPath": [
+        "艺术与创作",
+        "音乐创作"
+      ],
+      "tags": [
+        "写歌",
+        "旋律",
+        "表达"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 2,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.learn-guitar",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.write-a-poem",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.art.short-film",
+      "name": "拍一部短片",
+      "summary": "写个三五分钟的剧本，拉朋友一起拍出来",
+      "categoryPath": [
+        "艺术与创作",
+        "影像创作"
+      ],
+      "tags": [
+        "短片",
+        "拍摄",
+        "剪辑"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 4,
+        "energy": 3,
+        "social": 3,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.film-photography",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.games.game-streaming",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.art.woodcut-print",
+      "name": "学木刻版画",
+      "summary": "刻一块木板再滚墨印出来，享受手工的纹理",
+      "categoryPath": [
+        "艺术与创作",
+        "手工艺术"
+      ],
+      "tags": [
+        "版画",
+        "木刻",
+        "印刷"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.pottery-wheel",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.found-object-art",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.art.draw-a-comic",
+      "name": "完成一本原创漫画",
+      "summary": "从分镜到线稿，讲完一个属于自己的小故事",
+      "categoryPath": [
+        "艺术与创作",
+        "绘画"
+      ],
+      "tags": [
+        "漫画",
+        "分镜",
+        "故事"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 4,
+        "energy": 3,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.digital-painting",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.finish-series",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.art.digital-painting",
+      "name": "尝试一次数字绘画",
+      "summary": "用数位板画一张插画，图层随便试错",
+      "categoryPath": [
+        "艺术与创作",
+        "绘画"
+      ],
+      "tags": [
+        "数位板",
+        "插画",
+        "数字"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "virtual",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.draw-a-comic",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.sketch-basics",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.art.art-gallery-visit",
+      "name": "看一次美术展",
+      "summary": "安静地在展厅里逛一圈，看原作和细节",
+      "categoryPath": [
+        "艺术与创作",
+        "看展"
+      ],
+      "tags": [
+        "看展",
+        "美术馆",
+        "原作"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 0,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.city.art-district",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.city.museum-day",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.art.found-object-art",
+      "name": "用旧物做一件装置",
+      "summary": "把旧瓶盖旧零件拼成一个有想法的小装置",
+      "categoryPath": [
+        "艺术与创作",
+        "手工艺术"
+      ],
+      "tags": [
+        "旧物",
+        "装置",
+        "创意"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.craft.resin-craft",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.pottery-wheel",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.music.sing-a-song",
+      "name": "学会唱一首完整的歌",
+      "summary": "不跑调地从头唱到尾，敢在别人面前唱",
+      "categoryPath": [
+        "音乐与表演",
+        "声乐"
+      ],
+      "tags": [
+        "唱歌",
+        "卡拉OK",
+        "练习"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.music.ktv-night",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.music.join-choir",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.music.learn-guitar",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.music.music-festival",
+      "name": "去一次音乐节",
+      "summary": "在草地上跟着人群一起唱，从白天蹦到夜里",
+      "categoryPath": [
+        "音乐与表演",
+        "现场"
+      ],
+      "tags": [
+        "音乐节",
+        "现场",
+        "草地"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 2,
+        "energy": 3,
+        "social": 4,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.live-concert",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.solo-trip",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.music.live-concert",
+      "name": "看一场现场演唱会",
+      "summary": "抢到票去现场，和几千人一起大声合唱",
+      "categoryPath": [
+        "音乐与表演",
+        "现场"
+      ],
+      "tags": [
+        "演唱会",
+        "现场",
+        "追星"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 1,
+        "energy": 2,
+        "social": 4,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.music-festival",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.music.ktv-night",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.music.theater-play",
+      "name": "看一场话剧",
+      "summary": "坐在剧场里看演员就在眼前把故事演出来",
+      "categoryPath": [
+        "音乐与表演",
+        "现场"
+      ],
+      "tags": [
+        "话剧",
+        "剧场",
+        "表演"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 1,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.symphony-concert",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.improv-theater",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.music.symphony-concert",
+      "name": "看一场交响乐",
+      "summary": "穿得体面一点去音乐厅，现场听完整的管弦乐",
+      "categoryPath": [
+        "音乐与表演",
+        "现场"
+      ],
+      "tags": [
+        "交响乐",
+        "音乐厅",
+        "古典"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 1,
+        "energy": 0,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.theater-play",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.music.learn-piano",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.music.learn-piano",
+      "name": "学弹钢琴",
+      "summary": "从练习曲开始，双手慢慢能配合起来",
+      "categoryPath": [
+        "音乐与表演",
+        "乐器"
+      ],
+      "tags": [
+        "钢琴",
+        "练习",
+        "双手"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 5,
+        "energy": 3,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.learn-guitar",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.music-theory",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.music.learn-guitar",
+      "name": "学弹吉他",
+      "summary": "学会四个和弦，弹唱一首喜欢的歌",
+      "categoryPath": [
+        "音乐与表演",
+        "乐器"
+      ],
+      "tags": [
+        "吉他",
+        "和弦",
+        "弹唱"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 4,
+        "energy": 2,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.learn-piano",
+          "weight": 0.7
+        },
+        {
+          "type": "prerequisite",
+          "target": "exp.music.busking",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.write-a-song",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.music.join-choir",
+      "name": "加入合唱团",
+      "summary": "每周一次排练，和一群人的声音融在一起",
+      "categoryPath": [
+        "音乐与表演",
+        "团体"
+      ],
+      "tags": [
+        "合唱",
+        "和声",
+        "团体"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 2,
+        "social": 4,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.sing-a-song",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.music.symphony-concert",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.music.learn-street-dance",
+      "name": "学会一段街舞",
+      "summary": "跟着音乐卡点，把一段舞完整跳下来",
+      "categoryPath": [
+        "音乐与表演",
+        "舞蹈"
+      ],
+      "tags": [
+        "街舞",
+        "节奏",
+        "律动"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 4,
+        "social": 2,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.ballroom-dance",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.sport.group-fitness-class",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.music.ballroom-dance",
+      "name": "学跳一支交谊舞",
+      "summary": "学会基本步，能和舞伴在音乐里转起来",
+      "categoryPath": [
+        "音乐与表演",
+        "舞蹈"
+      ],
+      "tags": [
+        "交谊舞",
+        "舞伴",
+        "舞步"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 3,
+        "energy": 2,
+        "social": 3,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.learn-street-dance",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.anniversary-date",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.music.open-mic",
+      "name": "站上开放麦讲五分钟",
+      "summary": "写好段子走上台，把台下的人逗笑",
+      "categoryPath": [
+        "音乐与表演",
+        "舞台"
+      ],
+      "tags": [
+        "开放麦",
+        "脱口秀",
+        "表达"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 2,
+        "social": 4,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.improv-theater",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.public-speaking",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.music.busking",
+      "name": "在街头卖艺一次",
+      "summary": "带上乐器或歌声到街边，认真表演给路人",
+      "categoryPath": [
+        "音乐与表演",
+        "街头"
+      ],
+      "tags": [
+        "街头",
+        "卖艺",
+        "勇气"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 2,
+        "social": 4,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "complement",
+          "target": "exp.music.learn-guitar",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.music.open-mic",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.music.ktv-night",
+      "name": "去一次KTV唱到嗓子哑",
+      "summary": "点满喜欢的歌，和朋友们抢麦唱到深夜",
+      "categoryPath": [
+        "音乐与表演",
+        "聚会"
+      ],
+      "tags": [
+        "KTV",
+        "麦霸",
+        "朋友"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 1,
+        "social": 4,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.live-concert",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.music.sing-a-song",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.music.magic-show",
+      "name": "看一次魔术表演",
+      "summary": "坐在台下近距离看魔术师变出不可能",
+      "categoryPath": [
+        "音乐与表演",
+        "现场"
+      ],
+      "tags": [
+        "魔术",
+        "现场",
+        "惊奇"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 1,
+        "energy": 0,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.games.escape-room",
+          "weight": 0.4
+        },
+        {
+          "type": "complement",
+          "target": "exp.music.theater-play",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.reading.finish-big-book",
+      "name": "读完一本大部头",
+      "summary": "花几个月啃完一本上千页的经典",
+      "categoryPath": [
+        "阅读与书写",
+        "阅读"
+      ],
+      "tags": [
+        "大部头",
+        "经典",
+        "坚持"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 5,
+        "energy": 2,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.finish-series",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.book-club",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.reading.reading-challenge",
+      "name": "一年读完二十本书",
+      "summary": "给自己定个年度阅读目标，一本本打勾",
+      "categoryPath": [
+        "阅读与书写",
+        "阅读"
+      ],
+      "tags": [
+        "阅读计划",
+        "目标",
+        "习惯"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 5,
+        "energy": 2,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.reading.finish-big-book",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.wish-list",
+          "weight": 0.5
+        },
+        {
+          "type": "conflict",
+          "target": "exp.games.binge-watch-series",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.reading.read-foreign-book",
+      "name": "读完一本外文书",
+      "summary": "不靠翻译，原汁原味读完一本外文原著",
+      "categoryPath": [
+        "阅读与书写",
+        "阅读"
+      ],
+      "tags": [
+        "外文",
+        "原著",
+        "语言"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 4,
+        "energy": 3,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.career.learn-a-language",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.finish-big-book",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.reading.write-long-essay",
+      "name": "写一篇长文",
+      "summary": "把一个问题想透，认真写成一篇几千字的文章",
+      "categoryPath": [
+        "阅读与书写",
+        "写作"
+      ],
+      "tags": [
+        "长文",
+        "思考",
+        "表达"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 4,
+        "energy": 3,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.daily-journal",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.share-book-notes",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.reading.daily-journal",
+      "name": "坚持写日记一年",
+      "summary": "每天睡前写几句，一年后翻回去看自己",
+      "categoryPath": [
+        "阅读与书写",
+        "写作"
+      ],
+      "tags": [
+        "日记",
+        "记录",
+        "习惯"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 4,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.reading.letter-to-future-self",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.art.bullet-journal",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.mindfulness-meditation",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.reading.handwritten-letter",
+      "name": "写一封手写信",
+      "summary": "铺开信纸用笔写，贴上邮票寄出去",
+      "categoryPath": [
+        "阅读与书写",
+        "写作"
+      ],
+      "tags": [
+        "手写信",
+        "信纸",
+        "仪式"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.postcard-to-friend",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.say-i-love-you",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.reading.write-a-poem",
+      "name": "写一首诗",
+      "summary": "把某个瞬间的情绪压缩成几行诗",
+      "categoryPath": [
+        "阅读与书写",
+        "写作"
+      ],
+      "tags": [
+        "诗歌",
+        "情绪",
+        "凝练"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.read-poetry-collection",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.write-a-song",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.reading.book-club",
+      "name": "参加一次读书会",
+      "summary": "读完同一本书，和一群人坐下聊各自的看法",
+      "categoryPath": [
+        "阅读与书写",
+        "共读"
+      ],
+      "tags": [
+        "读书会",
+        "讨论",
+        "分享"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 3,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.career.share-book-notes",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.social.meetup-event",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.reading.postcard-to-friend",
+      "name": "给朋友寄一张明信片",
+      "summary": "旅途中挑一张明信片，写上几句话寄给朋友",
+      "categoryPath": [
+        "阅读与书写",
+        "书信"
+      ],
+      "tags": [
+        "明信片",
+        "旅行",
+        "惦记"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 0,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.handwritten-letter",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.solo-trip",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.reading.read-poetry-collection",
+      "name": "读完一本诗集",
+      "summary": "每天读一两首，慢慢读出节奏和意象",
+      "categoryPath": [
+        "阅读与书写",
+        "阅读"
+      ],
+      "tags": [
+        "诗集",
+        "慢读",
+        "语言"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.write-a-poem",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.quiet-park-sit",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.reading.letter-to-future-self",
+      "name": "给未来的自己写信",
+      "summary": "写一封信封存起来，约好一年后再拆",
+      "categoryPath": [
+        "阅读与书写",
+        "写作"
+      ],
+      "tags": [
+        "未来信",
+        "封存",
+        "约定"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.time-capsule",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.daily-journal",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.reading.finish-series",
+      "name": "完整读完一套系列小说",
+      "summary": "从头到尾读完一整套长系列，舍不得合上最后一本",
+      "categoryPath": [
+        "阅读与书写",
+        "阅读"
+      ],
+      "tags": [
+        "系列",
+        "小说",
+        "追更"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 5,
+        "energy": 2,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.finish-big-book",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.games.binge-watch-series",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.reading.hand-copy-book",
+      "name": "用笔抄完一本书",
+      "summary": "挑本喜欢的书，一笔一划抄完，字句会刻进心里",
+      "categoryPath": [
+        "阅读与书写",
+        "写作"
+      ],
+      "tags": [
+        "抄书",
+        "静心",
+        "经典"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 5,
+        "energy": 2,
+        "social": 0,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.calligraphy-brush",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.mindfulness-meditation",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.reading.dream-journal",
+      "name": "学会用文字记梦",
+      "summary": "醒来立刻记下梦，慢慢发现重复出现的意象",
+      "categoryPath": [
+        "阅读与书写",
+        "写作"
+      ],
+      "tags": [
+        "梦",
+        "记录",
+        "潜意识"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.daily-journal",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.mindfulness-meditation",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.games.finish-rpg",
+      "name": "通关一款单机大作",
+      "summary": "花上几十个小时，把一个好故事玩到结局",
+      "categoryPath": [
+        "游戏与影音",
+        "电子游戏"
+      ],
+      "tags": [
+        "单机",
+        "通关",
+        "剧情"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 4,
+        "energy": 3,
+        "social": 0,
+        "risk": 0,
+        "setting": "virtual",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.games.binge-watch-series",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.finish-series",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.games.coop-game-night",
+      "name": "和朋友开黑一晚",
+      "summary": "约上好友组队开黑，语音里笑到停不下来",
+      "categoryPath": [
+        "游戏与影音",
+        "电子游戏"
+      ],
+      "tags": [
+        "联机",
+        "开黑",
+        "朋友"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 2,
+        "social": 4,
+        "risk": 0,
+        "setting": "virtual",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.games.board-game-night",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.social.host-dinner",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.games.board-game-night",
+      "name": "玩一次桌游局",
+      "summary": "围坐一桌，靠策略和嘴炮决出胜负",
+      "categoryPath": [
+        "游戏与影音",
+        "桌游"
+      ],
+      "tags": [
+        "桌游",
+        "面对面",
+        "策略"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 4,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.games.murder-mystery",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.social.meetup-event",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.games.murder-mystery",
+      "name": "去一次剧本杀",
+      "summary": "换上角色衣服，用几个小时推理出一桩旧案",
+      "categoryPath": [
+        "游戏与影音",
+        "桌游"
+      ],
+      "tags": [
+        "剧本杀",
+        "推理",
+        "角色"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 3,
+        "energy": 2,
+        "social": 4,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.games.escape-room",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.music.theater-play",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.games.escape-room",
+      "name": "参加一次密室逃脱",
+      "summary": "和朋友在密室里解谜找线索，限时逃出去",
+      "categoryPath": [
+        "游戏与影音",
+        "实景"
+      ],
+      "tags": [
+        "密室",
+        "解谜",
+        "合作"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 1,
+        "energy": 2,
+        "social": 3,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.games.murder-mystery",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.games.board-game-night",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.games.imax-movie",
+      "name": "看一场IMAX电影",
+      "summary": "挑一部大片坐进巨幕厅，被画面和音效整个包住",
+      "categoryPath": [
+        "游戏与影音",
+        "观影"
+      ],
+      "tags": [
+        "IMAX",
+        "电影院",
+        "大片"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 1,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.games.art-film-screening",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.solo-movie",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.games.art-film-screening",
+      "name": "看一场艺术电影",
+      "summary": "去小影院看一部节奏慢但值得回味的片子",
+      "categoryPath": [
+        "游戏与影音",
+        "观影"
+      ],
+      "tags": [
+        "艺术电影",
+        "小众",
+        "放映"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 0,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.games.imax-movie",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.city.museum-day",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.games.binge-watch-series",
+      "name": "完整追完一部剧",
+      "summary": "从第一集看到大结局，和角色一起走完一段人生",
+      "categoryPath": [
+        "游戏与影音",
+        "观影"
+      ],
+      "tags": [
+        "追剧",
+        "连续剧",
+        "结局"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 4,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "virtual",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.games.finish-rpg",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.digital-detox",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.games.rewatch-childhood-anime",
+      "name": "重温一部童年动画",
+      "summary": "找出小时候最爱看的动画重看一遍，找回当年的感觉",
+      "categoryPath": [
+        "游戏与影音",
+        "观影"
+      ],
+      "tags": [
+        "童年",
+        "动画",
+        "怀旧"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 0,
+        "social": 0,
+        "risk": 0,
+        "setting": "virtual",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.games.binge-watch-series",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.time-capsule",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.games.vr-gaming",
+      "name": "体验一次VR游戏",
+      "summary": "戴上头显进入虚拟世界，身体会真的跟着动",
+      "categoryPath": [
+        "游戏与影音",
+        "沉浸体验"
+      ],
+      "tags": [
+        "VR",
+        "沉浸",
+        "体感"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 1,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "virtual",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.games.finish-rpg",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.games.arcade-night",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.games.arcade-night",
+      "name": "玩一次复古街机",
+      "summary": "换一把游戏币，站在街机前打一下午",
+      "categoryPath": [
+        "游戏与影音",
+        "电子游戏"
+      ],
+      "tags": [
+        "街机",
+        "复古",
+        "怀旧"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.games.vr-gaming",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.games.coop-game-night",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.games.game-streaming",
+      "name": "当一次游戏主播",
+      "summary": "开一场直播分享喜欢的游戏，和弹幕聊天",
+      "categoryPath": [
+        "游戏与影音",
+        "创作分享"
+      ],
+      "tags": [
+        "直播",
+        "主播",
+        "互动"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 2,
+        "social": 2,
+        "risk": 1,
+        "setting": "virtual",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.career.public-speaking",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.short-film",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.games.esports-live",
+      "name": "看一次线下电竞比赛",
+      "summary": "去现场看职业选手对决，听全场一起欢呼",
+      "categoryPath": [
+        "游戏与影音",
+        "现场"
+      ],
+      "tags": [
+        "电竞",
+        "比赛",
+        "现场"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 1,
+        "energy": 1,
+        "social": 3,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.live-concert",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.games.coop-game-night",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.games.online-game-stranger",
+      "name": "和陌生人玩一局线上游戏",
+      "summary": "随机匹配一位陌生人并肩作战，赛后加个好友",
+      "categoryPath": [
+        "游戏与影音",
+        "电子游戏"
+      ],
+      "tags": [
+        "匹配",
+        "陌生人",
+        "联机"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "virtual",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.make-new-friend",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.games.coop-game-night",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.social.make-new-friend",
+      "name": "主动认识一个新朋友",
+      "summary": "鼓起勇气和想认识的人开口，把陌生人变成朋友",
+      "categoryPath": [
+        "社交与关系",
+        "结识"
+      ],
+      "tags": [
+        "新朋友",
+        "勇气",
+        "搭话"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 3,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.social.meetup-event",
+          "weight": 0.5
+        },
+        {
+          "type": "similar",
+          "target": "exp.social.intergenerational-friend",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.social.meet-your-neighbor",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.social.host-dinner",
+      "name": "请朋友来家里吃饭",
+      "summary": "亲自下厨请朋友来家里，热热闹闹吃一顿",
+      "categoryPath": [
+        "社交与关系",
+        "相聚"
+      ],
+      "tags": [
+        "待客",
+        "家宴",
+        "朋友"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 2,
+        "social": 3,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "complement",
+          "target": "exp.food.family-feast",
+          "weight": 0.8
+        },
+        {
+          "type": "similar",
+          "target": "exp.social.group-trip-organize",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.social.meetup-event",
+      "name": "参加一次陌生人聚会",
+      "summary": "去一个谁都不认识的兴趣局，开口做自我介绍",
+      "categoryPath": [
+        "社交与关系",
+        "结识"
+      ],
+      "tags": [
+        "兴趣局",
+        "陌生人",
+        "破冰"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 2,
+        "social": 4,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.make-new-friend",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.book-club",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.social.group-trip-organize",
+      "name": "组织一次朋友旅行",
+      "summary": "拉上几个朋友一起出行，路线和预算都自己张罗",
+      "categoryPath": [
+        "社交与关系",
+        "相聚"
+      ],
+      "tags": [
+        "朋友",
+        "旅行",
+        "组织"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 4,
+        "energy": 3,
+        "social": 4,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.host-dinner",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.island-roadtrip",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.social.birthday-surprise",
+      "name": "给朋友准备生日惊喜",
+      "summary": "偷偷订蛋糕约好人，在门口给她一个大惊喜",
+      "categoryPath": [
+        "社交与关系",
+        "情谊"
+      ],
+      "tags": [
+        "生日",
+        "惊喜",
+        "策划"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 2,
+        "social": 3,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.family.child-birthday",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.solo-birthday",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.social.mend-friendship",
+      "name": "和好朋友和解",
+      "summary": "放下面子先开口，把闹僵的关系慢慢修好",
+      "categoryPath": [
+        "社交与关系",
+        "情谊"
+      ],
+      "tags": [
+        "和解",
+        "道歉",
+        "友谊"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.family.sincere-apology",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.forgiveness",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.social.confession",
+      "name": "向喜欢的人告白",
+      "summary": "把心意认真说出口，不管结果怎样",
+      "categoryPath": [
+        "社交与关系",
+        "亲密关系"
+      ],
+      "tags": [
+        "告白",
+        "勇气",
+        "心动"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.social.first-relationship",
+          "weight": 0.8
+        },
+        {
+          "type": "similar",
+          "target": "exp.social.love-letter",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.social.first-relationship",
+      "name": "开始一段恋爱",
+      "summary": "从互相试探到牵手，正式进入一段关系",
+      "categoryPath": [
+        "社交与关系",
+        "亲密关系"
+      ],
+      "tags": [
+        "恋爱",
+        "牵手",
+        "开始"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.long-distance-relationship",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.anniversary-date",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.social.long-distance-relationship",
+      "name": "认真谈一次异地恋",
+      "summary": "隔着距离每天联系，等每一次见面",
+      "categoryPath": [
+        "社交与关系",
+        "亲密关系"
+      ],
+      "tags": [
+        "异地",
+        "坚持",
+        "见面"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 4,
+        "energy": 3,
+        "social": 1,
+        "risk": 2,
+        "setting": "virtual",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.first-relationship",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.social.love-letter",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.social.love-letter",
+      "name": "写一封情书",
+      "summary": "把说不出口的话一笔一划写下来交给对方",
+      "categoryPath": [
+        "社交与关系",
+        "亲密关系"
+      ],
+      "tags": [
+        "情书",
+        "表达",
+        "心意"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.confession",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.handwritten-letter",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.social.deep-talk-with-parents",
+      "name": "和父母好好聊一次天",
+      "summary": "放下手机坐下来，认真听父母讲讲他们年轻时的故事",
+      "categoryPath": [
+        "社交与关系",
+        "家人沟通"
+      ],
+      "tags": [
+        "父母",
+        "倾听",
+        "对话"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.family.record-family-talk",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.teach-parents-smartphone",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.social.travel-with-parents",
+      "name": "带父母去旅行",
+      "summary": "自己做好全部安排，带爸妈去看一次没见过的风景",
+      "categoryPath": [
+        "社交与关系",
+        "家人沟通"
+      ],
+      "tags": [
+        "父母",
+        "旅行",
+        "陪伴"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 3,
+        "energy": 2,
+        "social": 2,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.group-trip-organize",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.family-portrait",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.social.reunion-with-old-friend",
+      "name": "拜访一位久未见面的老同学",
+      "summary": "联系上很久没见的老同学，约个下午把近况聊个够",
+      "categoryPath": [
+        "社交与关系",
+        "情谊"
+      ],
+      "tags": [
+        "老同学",
+        "叙旧",
+        "重逢"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.class-reunion",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.hometown-return",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.social.adopt-a-pet",
+      "name": "养一只宠物",
+      "summary": "把一只小动物接回家，从此家里多了个家人",
+      "categoryPath": [
+        "社交与关系",
+        "陪伴"
+      ],
+      "tags": [
+        "宠物",
+        "养宠",
+        "责任"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 5,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.culture.adopt-stray",
+          "weight": 0.8
+        },
+        {
+          "type": "conflict",
+          "target": "exp.travel.world-tour",
+          "weight": 0.6
+        },
+        {
+          "type": "conflict",
+          "target": "exp.adventure.wilderness-trek",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.social.grow-a-plant",
+      "name": "照顾一盆植物一整年",
+      "summary": "每天浇水观察，看一盆绿植慢慢长大",
+      "categoryPath": [
+        "社交与关系",
+        "陪伴"
+      ],
+      "tags": [
+        "植物",
+        "照料",
+        "耐心"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 4,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.botanical-garden",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.deep-clean-home",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.social.meet-your-neighbor",
+      "name": "和邻居打个招呼",
+      "summary": "敲开对门的门，送点小点心认识一下邻居",
+      "categoryPath": [
+        "社交与关系",
+        "邻里"
+      ],
+      "tags": [
+        "邻居",
+        "社区",
+        "善意"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 0,
+        "social": 2,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.make-new-friend",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.culture.charity-sale",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.social.class-reunion",
+      "name": "参加一次同学聚会",
+      "summary": "多年后再见老同学，发现大家都变了又没变",
+      "categoryPath": [
+        "社交与关系",
+        "聚会"
+      ],
+      "tags": [
+        "同学会",
+        "重逢",
+        "回忆"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 1,
+        "social": 4,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.reunion-with-old-friend",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.family-portrait",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.social.intergenerational-friend",
+      "name": "认真交一个忘年交",
+      "summary": "和一个年龄差很多的人做朋友，听另一种人生",
+      "categoryPath": [
+        "社交与关系",
+        "结识"
+      ],
+      "tags": [
+        "忘年交",
+        "跨年龄",
+        "倾听"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "mixed"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.make-new-friend",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.social.deep-talk-with-parents",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.family.first-crush",
+      "name": "第一次心动",
+      "summary": "看见那个人时心突然跳快一拍，什么都藏不住",
+      "categoryPath": [
+        "情感与家庭",
+        "情感萌动"
+      ],
+      "tags": [
+        "心动",
+        "暗恋",
+        "青春"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.confession",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.social.love-letter",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.family.heartbreak",
+      "name": "经历一次失恋",
+      "summary": "痛过哭过，慢慢学会怎么和自己相处",
+      "categoryPath": [
+        "情感与家庭",
+        "情感起伏"
+      ],
+      "tags": [
+        "失恋",
+        "疗伤",
+        "成长"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 3,
+        "energy": 3,
+        "social": 1,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.family.farewell-grief",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.forgiveness",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.family.sincere-apology",
+      "name": "向重要的人道歉",
+      "summary": "认真地说出对不起，并真正改掉那件事",
+      "categoryPath": [
+        "情感与家庭",
+        "和解"
+      ],
+      "tags": [
+        "道歉",
+        "勇气",
+        "修复"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.mend-friendship",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.forgiveness",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.family.forgiveness",
+      "name": "原谅一个伤害过你的人",
+      "summary": "不是为了对方，而是把自己从怨恨里放出来",
+      "categoryPath": [
+        "情感与家庭",
+        "和解"
+      ],
+      "tags": [
+        "原谅",
+        "放下",
+        "疗愈"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 3,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.family.sincere-apology",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.heartbreak",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.family.big-fight-with-friend",
+      "name": "和好朋友大吵一架",
+      "summary": "吵到脸红脖子粗，再学着怎么重新和好",
+      "categoryPath": [
+        "情感与家庭",
+        "关系起伏"
+      ],
+      "tags": [
+        "争吵",
+        "友情",
+        "和好"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.mend-friendship",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.sincere-apology",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.family.farewell-grief",
+      "name": "经历一次生离死别",
+      "summary": "送别一位重要的人，学着在思念里继续生活",
+      "categoryPath": [
+        "情感与家庭",
+        "生命课题"
+      ],
+      "tags": [
+        "离别",
+        "悲伤",
+        "生命"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 5,
+        "energy": 4,
+        "social": 2,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.family.forgiveness",
+          "weight": 0.4
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.time-capsule",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.family.child-birthday",
+      "name": "陪孩子过生日",
+      "summary": "亲手布置房间吹气球，看孩子闭眼许愿",
+      "categoryPath": [
+        "情感与家庭",
+        "亲子"
+      ],
+      "tags": [
+        "孩子",
+        "生日",
+        "陪伴"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 2,
+        "social": 3,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.birthday-surprise",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.bedtime-story",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.family.bedtime-story",
+      "name": "给孩子读睡前故事",
+      "summary": "每天睡前坐在床边，用不同的声音讲一个故事",
+      "categoryPath": [
+        "情感与家庭",
+        "亲子"
+      ],
+      "tags": [
+        "睡前故事",
+        "孩子",
+        "陪伴"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 4,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.family.record-family-talk",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.child-birthday",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.family.teach-parents-smartphone",
+      "name": "教父母用智能手机",
+      "summary": "一遍遍耐心教爸妈发消息拍视频，不嫌他们学得慢",
+      "categoryPath": [
+        "情感与家庭",
+        "反哺"
+      ],
+      "tags": [
+        "父母",
+        "手机",
+        "耐心"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.deep-talk-with-parents",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.accompany-family-to-clinic",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.family.new-year-eve-dinner",
+      "name": "为家人做一顿年夜饭",
+      "summary": "从买菜到掌勺全包下来，让一家人围着桌子吃团圆饭",
+      "categoryPath": [
+        "情感与家庭",
+        "团圆"
+      ],
+      "tags": [
+        "年夜饭",
+        "家人",
+        "团圆"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 4,
+        "energy": 4,
+        "social": 3,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.food.family-feast",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.family-portrait",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.food.make-dumplings",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.family.family-portrait",
+      "name": "全家福合影",
+      "summary": "把一家老小凑齐，认认真真拍一张合影",
+      "categoryPath": [
+        "情感与家庭",
+        "团圆"
+      ],
+      "tags": [
+        "全家福",
+        "合影",
+        "留念"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 1,
+        "energy": 1,
+        "social": 3,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.family.new-year-eve-dinner",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.record-family-talk",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.family.dumplings-with-parents",
+      "name": "和父母一起包饺子",
+      "summary": "和爸妈围坐一桌擀皮调馅，边包边聊家常",
+      "categoryPath": [
+        "情感与家庭",
+        "团圆"
+      ],
+      "tags": [
+        "饺子",
+        "父母",
+        "厨房"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 2,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.food.make-dumplings",
+          "weight": 0.9
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.new-year-eve-dinner",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.family.say-i-love-you",
+      "name": "说出我爱你",
+      "summary": "对最亲的人郑重说一次我爱你，别让话留在心里",
+      "categoryPath": [
+        "情感与家庭",
+        "表达"
+      ],
+      "tags": [
+        "我爱你",
+        "表达",
+        "亲情"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.family.sincere-apology",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.handwritten-letter",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.family.anniversary-date",
+      "name": "和伴侣过纪念日",
+      "summary": "记得那个日子，用心安排一次属于两个人的约会",
+      "categoryPath": [
+        "情感与家庭",
+        "亲密关系"
+      ],
+      "tags": [
+        "纪念日",
+        "约会",
+        "仪式"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.first-relationship",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.music.ballroom-dance",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.family.accompany-family-to-clinic",
+      "name": "陪家人看病一次",
+      "summary": "请一天假陪家人挂号取药，把流程都跑明白",
+      "categoryPath": [
+        "情感与家庭",
+        "责任"
+      ],
+      "tags": [
+        "家人",
+        "医院",
+        "陪伴"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 2,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.family.teach-parents-smartphone",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.learn-first-aid",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.family.record-family-talk",
+      "name": "和家人拍一段聊天视频",
+      "summary": "打开镜头让长辈讲讲过去的事，录下来留作纪念",
+      "categoryPath": [
+        "情感与家庭",
+        "记录"
+      ],
+      "tags": [
+        "家庭影像",
+        "口述",
+        "记忆"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.deep-talk-with-parents",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.time-capsule",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.career.learn-a-language",
+      "name": "学一门新语言",
+      "summary": "每天坚持学一点，半年后能和母语者简单对话",
+      "categoryPath": [
+        "学习与职业",
+        "语言学习"
+      ],
+      "tags": [
+        "外语",
+        "坚持",
+        "口语"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 5,
+        "energy": 2,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.reading.read-foreign-book",
+          "weight": 0.7
+        },
+        {
+          "type": "similar",
+          "target": "exp.career.get-certification",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.world-tour",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.career.office-skill",
+      "name": "学会一项办公技能",
+      "summary": "把电子表格透视表或演示文稿排版练熟，效率翻倍",
+      "categoryPath": [
+        "学习与职业",
+        "职业技能"
+      ],
+      "tags": [
+        "办公软件",
+        "效率",
+        "技能"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.career.personal-budget",
+          "weight": 0.4
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.build-coding-project",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.career.public-speaking",
+      "name": "完成一次公开演讲",
+      "summary": "站上台面对几百人把准备好的内容讲完",
+      "categoryPath": [
+        "学习与职业",
+        "表达"
+      ],
+      "tags": [
+        "演讲",
+        "舞台",
+        "紧张"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 3,
+        "social": 4,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.open-mic",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.teach-a-skill",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.career.build-coding-project",
+      "name": "学编程做一个自己的项目",
+      "summary": "从零写一个小工具或小网站，亲手把它跑起来",
+      "categoryPath": [
+        "学习与职业",
+        "技能学习"
+      ],
+      "tags": [
+        "编程",
+        "项目",
+        "动手"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 4,
+        "energy": 3,
+        "social": 0,
+        "risk": 0,
+        "setting": "virtual",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.career.skills-competition",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.games.game-streaming",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.career.get-certification",
+      "name": "考取一个职业证书",
+      "summary": "定好计划备考几个月，把那张证书拿到手",
+      "categoryPath": [
+        "学习与职业",
+        "职业发展"
+      ],
+      "tags": [
+        "考证",
+        "备考",
+        "提升"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 4,
+        "energy": 3,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.career.read-professional-book",
+          "weight": 0.6
+        },
+        {
+          "type": "prerequisite",
+          "target": "exp.career.first-promotion",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.career.job-interview-offer",
+      "name": "完成一次面试并拿到offer",
+      "summary": "反复打磨简历和回答，最终收到那份录取通知",
+      "categoryPath": [
+        "学习与职业",
+        "职业发展"
+      ],
+      "tags": [
+        "面试",
+        "求职",
+        "offer"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 2,
+        "social": 2,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.career.first-promotion",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.career.career-change",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.industry-conference",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.career.first-promotion",
+      "name": "第一次升职",
+      "summary": "被认可工作成果，走上一个新的职级",
+      "categoryPath": [
+        "学习与职业",
+        "职业发展"
+      ],
+      "tags": [
+        "升职",
+        "认可",
+        "成长"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 4,
+        "energy": 2,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.career.career-change",
+          "weight": 0.4
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.annual-review",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.career.career-change",
+      "name": "尝试一次职业转型",
+      "summary": "放下熟悉的方向，从头开始进入一个新行业",
+      "categoryPath": [
+        "学习与职业",
+        "职业发展"
+      ],
+      "tags": [
+        "转行",
+        "重新开始",
+        "勇气"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 5,
+        "energy": 4,
+        "social": 2,
+        "risk": 2,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.career.get-certification",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.annual-review",
+          "weight": 0.5
+        },
+        {
+          "type": "conflict",
+          "target": "exp.milestone.first-home",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.career.work-remotely",
+      "name": "远程工作一周",
+      "summary": "在家或咖啡馆办公一周，自己安排节奏",
+      "categoryPath": [
+        "学习与职业",
+        "工作方式"
+      ],
+      "tags": [
+        "远程",
+        "自由",
+        "自律"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "virtual",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.digital-detox",
+          "weight": 0.4
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.build-coding-project",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.career.music-theory",
+      "name": "学一门乐器理论课",
+      "summary": "认识五线谱和和弦，能自己读谱分析",
+      "categoryPath": [
+        "学习与职业",
+        "技能学习"
+      ],
+      "tags": [
+        "乐理",
+        "读谱",
+        "音乐"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 2,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.music.learn-piano",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.write-a-song",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.career.industry-conference",
+      "name": "参加一次行业大会",
+      "summary": "去听几场分享，认识同行，看看行业的风向",
+      "categoryPath": [
+        "学习与职业",
+        "职业发展"
+      ],
+      "tags": [
+        "行业",
+        "会议",
+        "人脉"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 1,
+        "energy": 1,
+        "social": 3,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.meetup-event",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.teach-a-skill",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.career.teach-a-skill",
+      "name": "成为某个领域的老师",
+      "summary": "把自己会的东西教给别人，教会才算真的学会",
+      "categoryPath": [
+        "学习与职业",
+        "分享"
+      ],
+      "tags": [
+        "教学",
+        "分享",
+        "传承"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 3,
+        "energy": 2,
+        "social": 2,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.career.share-book-notes",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.public-speaking",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.career.share-book-notes",
+      "name": "完成一次读书笔记分享",
+      "summary": "把一本书的收获整理成笔记，讲给身边的人听",
+      "categoryPath": [
+        "学习与职业",
+        "表达"
+      ],
+      "tags": [
+        "笔记",
+        "分享",
+        "输出"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.book-club",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.write-long-essay",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.career.learn-first-aid",
+      "name": "学急救知识",
+      "summary": "去上急救课，学会心肺复苏和基本包扎",
+      "categoryPath": [
+        "学习与职业",
+        "实用技能"
+      ],
+      "tags": [
+        "急救",
+        "CPR",
+        "实用"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 2,
+        "social": 2,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "complement",
+          "target": "exp.family.accompany-family-to-clinic",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.culture.volunteer-day",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.career.personal-budget",
+      "name": "学做一次预算理财",
+      "summary": "把每月收支记清楚，做一份能坚持的预算",
+      "categoryPath": [
+        "学习与职业",
+        "财商"
+      ],
+      "tags": [
+        "理财",
+        "预算",
+        "记录"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.wish-list",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.annual-review",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.career.read-professional-book",
+      "name": "读完一本专业书",
+      "summary": "挑一本本行业的硬核书籍，啃下来并做笔记",
+      "categoryPath": [
+        "学习与职业",
+        "学习"
+      ],
+      "tags": [
+        "专业书",
+        "精读",
+        "笔记"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 4,
+        "energy": 3,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.finish-big-book",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.share-book-notes",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.career.skills-competition",
+      "name": "参加一次技能比赛",
+      "summary": "和同行比一比手艺，名次不重要重要的是准备过程",
+      "categoryPath": [
+        "学习与职业",
+        "挑战"
+      ],
+      "tags": [
+        "比赛",
+        "技能",
+        "切磋"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 3,
+        "social": 2,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.obstacle-race",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.public-speaking",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.career.annual-review",
+      "name": "写一份年度复盘",
+      "summary": "坐下来复盘这一年的得失，给明年定几个目标",
+      "categoryPath": [
+        "学习与职业",
+        "成长"
+      ],
+      "tags": [
+        "复盘",
+        "总结",
+        "目标"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.year-end-letter",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.personal-budget",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.solo-birthday",
+      "name": "给自己办一个生日",
+      "summary": "不等人安排，自己订蛋糕写卡片认真过个生日",
+      "categoryPath": [
+        "生活仪式与内省",
+        "仪式"
+      ],
+      "tags": [
+        "生日",
+        "独处",
+        "爱自己"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.solo-movie",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.social.birthday-surprise",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.wish-list",
+      "name": "写一张年度愿望清单",
+      "summary": "把想做的事一条条写下来，贴在看得见的地方",
+      "categoryPath": [
+        "生活仪式与内省",
+        "仪式"
+      ],
+      "tags": [
+        "愿望清单",
+        "计划",
+        "期待"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.career.annual-review",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.letter-to-future-self",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.declutter",
+      "name": "断舍离一次",
+      "summary": "把一整年没用的东西整理出来，该扔的扔该送的送",
+      "categoryPath": [
+        "生活仪式与内省",
+        "整理"
+      ],
+      "tags": [
+        "断舍离",
+        "整理",
+        "清爽"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 2,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.deep-clean-home",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.craft.photo-album",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.mindfulness-meditation",
+      "name": "做一次正念冥想",
+      "summary": "跟着呼吸坐十分钟，把跑远的注意力拉回来",
+      "categoryPath": [
+        "生活仪式与内省",
+        "内省"
+      ],
+      "tags": [
+        "冥想",
+        "呼吸",
+        "专注"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.yoga-class",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.mindful-eating",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.digital-detox",
+      "name": "一个周末不看手机",
+      "summary": "关掉通知把手机锁进抽屉，过一个安静的周末",
+      "categoryPath": [
+        "生活仪式与内省",
+        "内省"
+      ],
+      "tags": [
+        "断网",
+        "周末",
+        "专注"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.quiet-park-sit",
+          "weight": 0.6
+        },
+        {
+          "type": "conflict",
+          "target": "exp.games.binge-watch-series",
+          "weight": 0.6
+        },
+        {
+          "type": "conflict",
+          "target": "exp.games.coop-game-night",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.year-end-letter",
+      "name": "写一封给自己的年度总结信",
+      "summary": "年末回看这一年，写封信给明年的自己",
+      "categoryPath": [
+        "生活仪式与内省",
+        "内省"
+      ],
+      "tags": [
+        "年终",
+        "总结",
+        "独处"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.career.annual-review",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.letter-to-future-self",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.morning-walk",
+      "name": "晨间散步",
+      "summary": "早起出门走二十分钟，看城市慢慢醒来",
+      "categoryPath": [
+        "生活仪式与内省",
+        "日常"
+      ],
+      "tags": [
+        "早晨",
+        "散步",
+        "清醒"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.morning-run-habit",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.solo-breakfast",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.hot-bath",
+      "name": "泡一次热水澡",
+      "summary": "放满热水丢个浴球，什么都不想地泡二十分钟",
+      "categoryPath": [
+        "生活仪式与内省",
+        "日常"
+      ],
+      "tags": [
+        "泡澡",
+        "放松",
+        "独处"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.mindfulness-meditation",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.deep-clean-home",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.deep-clean-home",
+      "name": "整理房间到一尘不染",
+      "summary": "把屋子彻底收拾一遍，地板擦亮窗户擦净",
+      "categoryPath": [
+        "生活仪式与内省",
+        "整理"
+      ],
+      "tags": [
+        "打扫",
+        "家",
+        "秩序"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 3,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.declutter",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.hot-bath",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.solo-breakfast",
+      "name": "为自己做一顿早餐",
+      "summary": "早起煎个蛋烤片面包，坐在窗边慢慢吃",
+      "categoryPath": [
+        "生活仪式与内省",
+        "日常"
+      ],
+      "tags": [
+        "早餐",
+        "独处",
+        "日常"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.food.solo-meal",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.morning-walk",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.morning-run-habit",
+      "name": "开始一段晨跑习惯",
+      "summary": "连续三十天早上出门跑步，养成一个习惯",
+      "categoryPath": [
+        "生活仪式与内省",
+        "习惯"
+      ],
+      "tags": [
+        "晨跑",
+        "习惯",
+        "自律"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 3,
+        "energy": 3,
+        "social": 0,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.first-5k-run",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.solo-breakfast",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.mindful-eating",
+      "name": "练习正念吃饭",
+      "summary": "放下手机，慢慢嚼一口饭，尝出每一种味道",
+      "categoryPath": [
+        "生活仪式与内省",
+        "内省"
+      ],
+      "tags": [
+        "正念",
+        "吃饭",
+        "专注"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 0,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.food.gongfu-tea",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.mindfulness-meditation",
+          "weight": 0.7
+        },
+        {
+          "type": "conflict",
+          "target": "exp.food.hotpot-party",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.time-capsule",
+      "name": "给未来的自己寄一个时间胶囊",
+      "summary": "写下现在的心愿装进盒子，约好几年后打开",
+      "categoryPath": [
+        "生活仪式与内省",
+        "仪式"
+      ],
+      "tags": [
+        "时间胶囊",
+        "约定",
+        "回忆"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.letter-to-future-self",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.record-family-talk",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.self-kindness",
+      "name": "对着镜子说一句今天辛苦了",
+      "summary": "睡前看着镜子认真夸自己一句，别只看见不足",
+      "categoryPath": [
+        "生活仪式与内省",
+        "自我关怀"
+      ],
+      "tags": [
+        "自爱",
+        "肯定",
+        "睡前"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 0,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.year-end-letter",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.daily-journal",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.quiet-park-sit",
+      "name": "去公园长椅独坐一下午",
+      "summary": "找个安静地方坐一个下午，看人来人往",
+      "categoryPath": [
+        "生活仪式与内省",
+        "内省"
+      ],
+      "tags": [
+        "安静",
+        "独处",
+        "发呆"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 0,
+        "social": 0,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.tree-hugging",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.digital-detox",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.ritual.solo-movie",
+      "name": "一个人去看一场电影",
+      "summary": "买一张票坐在影厅里，不迁就任何人的口味",
+      "categoryPath": [
+        "生活仪式与内省",
+        "独处"
+      ],
+      "tags": [
+        "独处",
+        "电影",
+        "自由"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 0,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.games.art-film-screening",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.solo-birthday",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.adventure.bungee-jump",
+      "name": "蹦极一次",
+      "summary": "在专业场地系好安全绳，从高台纵身一跃，量力而行",
+      "categoryPath": [
+        "冒险与风险",
+        "极限刺激"
+      ],
+      "tags": [
+        "蹦极",
+        "失重",
+        "刺激"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 1,
+        "energy": 2,
+        "social": 1,
+        "risk": 4,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.adventure.skydiving",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.adventure.cliff-swing",
+          "weight": 0.7
+        },
+        {
+          "type": "conflict",
+          "target": "exp.sport.half-marathon",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.adventure.skydiving",
+      "name": "体验一次高空跳伞",
+      "summary": "在专业教练带领下跳伞，体验自由落体，量力而行注意安全",
+      "categoryPath": [
+        "冒险与风险",
+        "极限刺激"
+      ],
+      "tags": [
+        "跳伞",
+        "高空",
+        "自由落体"
+      ],
+      "dimensions": {
+        "cost": 5,
+        "time": 1,
+        "energy": 3,
+        "social": 1,
+        "risk": 5,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.adventure.paragliding",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.adventure.hang-gliding",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.adventure.paragliding",
+      "name": "学习滑翔伞",
+      "summary": "在专业教练带领下乘风起飞，量力而行，注意天气与安全",
+      "categoryPath": [
+        "冒险与风险",
+        "极限刺激"
+      ],
+      "tags": [
+        "滑翔伞",
+        "风",
+        "飞行"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 3,
+        "energy": 3,
+        "social": 1,
+        "risk": 4,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.adventure.hang-gliding",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.hot-air-balloon",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.adventure.scuba-diving",
+      "name": "潜水看海底世界",
+      "summary": "在专业教练带领下潜入水下看珊瑚鱼群，注意安全量力而行",
+      "categoryPath": [
+        "冒险与风险",
+        "极限刺激"
+      ],
+      "tags": [
+        "潜水",
+        "海底",
+        "珊瑚"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 3,
+        "energy": 4,
+        "social": 1,
+        "risk": 4,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.open-water-swim",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.whale-watching",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.adventure.wilderness-trek",
+      "name": "去一次无人区徒步",
+      "summary": "跟随专业向导进入无人区，量力而行，做好安全与补给准备",
+      "categoryPath": [
+        "冒险与风险",
+        "探险"
+      ],
+      "tags": [
+        "无人区",
+        "徒步",
+        "向导"
+      ],
+      "dimensions": {
+        "cost": 5,
+        "time": 5,
+        "energy": 5,
+        "social": 2,
+        "risk": 5,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.multi-day-trek",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.adventure.wilderness-survival",
+          "weight": 0.8
+        },
+        {
+          "type": "conflict",
+          "target": "exp.milestone.new-baby",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.adventure.cliff-swing",
+      "name": "体验一次悬崖秋千",
+      "summary": "在专业场地系好安全装备，量力而行荡出悬崖看山谷",
+      "categoryPath": [
+        "冒险与风险",
+        "极限刺激"
+      ],
+      "tags": [
+        "悬崖",
+        "秋千",
+        "刺激"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 1,
+        "energy": 2,
+        "social": 1,
+        "risk": 4,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.adventure.bungee-jump",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.adventure.highline-walk",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.adventure.caving",
+      "name": "尝试一次洞穴探险",
+      "summary": "跟随专业向导戴头灯探索溶洞，注意安全，量力而行",
+      "categoryPath": [
+        "冒险与风险",
+        "探险"
+      ],
+      "tags": [
+        "洞穴",
+        "探洞",
+        "黑暗"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 3,
+        "energy": 4,
+        "social": 2,
+        "risk": 4,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.adventure.night-wilderness-walk",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.stream-trekking",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.adventure.whitewater-rafting",
+      "name": "体验一次急流漂流",
+      "summary": "穿好救生衣在专业教练带领下冲过急流，注意安全量力而行",
+      "categoryPath": [
+        "冒险与风险",
+        "探险"
+      ],
+      "tags": [
+        "漂流",
+        "急流",
+        "团队"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 2,
+        "energy": 4,
+        "social": 3,
+        "risk": 3,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.obstacle-race",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.stream-trekking",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.adventure.wilderness-survival",
+      "name": "尝试一次野外生存",
+      "summary": "在专业指导下只带少量装备野外过夜，量力而行注意安全",
+      "categoryPath": [
+        "冒险与风险",
+        "探险"
+      ],
+      "tags": [
+        "生存",
+        "生火",
+        "野外"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 4,
+        "energy": 5,
+        "social": 1,
+        "risk": 5,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "complement",
+          "target": "exp.nature.camping-night",
+          "weight": 0.6
+        },
+        {
+          "type": "similar",
+          "target": "exp.adventure.wilderness-trek",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "id": "exp.adventure.race-track-drive",
+      "name": "体验一次赛车场驾驶",
+      "summary": "在专业赛道由教练指导驾驶，戴好护具，量力而行注意安全",
+      "categoryPath": [
+        "冒险与风险",
+        "速度"
+      ],
+      "tags": [
+        "赛车",
+        "赛道",
+        "速度"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 1,
+        "energy": 3,
+        "social": 1,
+        "risk": 4,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.adventure.skydiving",
+          "weight": 0.4
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.island-roadtrip",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.adventure.winter-swimming",
+      "name": "挑战一次零下冬泳",
+      "summary": "在专业指导下循序渐进入水冬泳，量力而行，注意保暖安全",
+      "categoryPath": [
+        "冒险与风险",
+        "挑战"
+      ],
+      "tags": [
+        "冬泳",
+        "耐寒",
+        "挑战"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 4,
+        "social": 1,
+        "risk": 4,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.sport.open-water-swim",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.hot-bath",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.adventure.hang-gliding",
+      "name": "尝试一次滑翔翼",
+      "summary": "在专业教练带领下乘风滑翔，量力而行，注意天气与安全",
+      "categoryPath": [
+        "冒险与风险",
+        "极限刺激"
+      ],
+      "tags": [
+        "滑翔翼",
+        "飞行",
+        "风"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 2,
+        "energy": 3,
+        "social": 1,
+        "risk": 4,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.adventure.paragliding",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.adventure.skydiving",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.adventure.night-wilderness-walk",
+      "name": "体验一次夜间独行荒野",
+      "summary": "在专业向导带领下夜间徒步，量力而行，注意安全",
+      "categoryPath": [
+        "冒险与风险",
+        "探险"
+      ],
+      "tags": [
+        "夜行",
+        "荒野",
+        "勇气"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 3,
+        "social": 0,
+        "risk": 4,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.adventure.wilderness-trek",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.stargazing",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.adventure.highline-walk",
+      "name": "挑战一次高空走绳",
+      "summary": "在专业保护下系好安全绳走高空扁带，量力而行，注意安全",
+      "categoryPath": [
+        "冒险与风险",
+        "挑战"
+      ],
+      "tags": [
+        "高空",
+        "走绳",
+        "平衡"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 4,
+        "social": 1,
+        "risk": 5,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.adventure.paragliding",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.rock-climbing-intro",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.craft.knit-a-scarf",
+      "name": "织一条围巾",
+      "summary": "买毛线和棒针，一针一线织一条围巾送人",
+      "categoryPath": [
+        "手工与收藏",
+        "编织"
+      ],
+      "tags": [
+        "编织",
+        "围巾",
+        "耐心"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 2,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.craft.origami-advanced",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.social.birthday-surprise",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.craft.woodworking",
+      "name": "做一件木工小物",
+      "summary": "锯木头打磨上油，亲手做一个小板凳或木勺",
+      "categoryPath": [
+        "手工与收藏",
+        "木工"
+      ],
+      "tags": [
+        "木工",
+        "木头",
+        "打磨"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 3,
+        "social": 0,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.pottery-wheel",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.craft.model-kit",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.craft.sewing-mending",
+      "name": "学会缝补衣物",
+      "summary": "拿针线把开线的衣服补好，还能改出合身的样子",
+      "categoryPath": [
+        "手工与收藏",
+        "缝纫"
+      ],
+      "tags": [
+        "缝纫",
+        "补衣",
+        "实用"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.craft.knit-a-scarf",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.declutter",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.craft.model-kit",
+      "name": "组装一个模型",
+      "summary": "拆下零件剪水口拼起来，一点点做出成品",
+      "categoryPath": [
+        "手工与收藏",
+        "模型"
+      ],
+      "tags": [
+        "模型",
+        "拼装",
+        "耐心"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 2,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.craft.jigsaw-puzzle",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.craft.woodworking",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.craft.jigsaw-puzzle",
+      "name": "拼完一幅一千片拼图",
+      "summary": "铺开一桌拼图，花几个晚上一片片拼完",
+      "categoryPath": [
+        "手工与收藏",
+        "拼图"
+      ],
+      "tags": [
+        "拼图",
+        "专注",
+        "耐心"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.craft.model-kit",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.mindfulness-meditation",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.craft.resin-craft",
+      "name": "做一件滴胶手作",
+      "summary": "把干花封进滴胶，等它慢慢凝固成小挂件",
+      "categoryPath": [
+        "手工与收藏",
+        "手作"
+      ],
+      "tags": [
+        "滴胶",
+        "干花",
+        "手作"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 1,
+        "social": 0,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.craft.homemade-soap",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.found-object-art",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.craft.homemade-soap",
+      "name": "做一次手工皂",
+      "summary": "融化皂基加精油调色，倒进模具做出手工皂",
+      "categoryPath": [
+        "手工与收藏",
+        "手作"
+      ],
+      "tags": [
+        "手工皂",
+        "精油",
+        "模具"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 1,
+        "social": 0,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.craft.resin-craft",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.craft.knit-a-scarf",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.craft.origami-advanced",
+      "name": "学折纸进阶作品",
+      "summary": "一张方纸不剪不粘，折出复杂的动物或花朵",
+      "categoryPath": [
+        "手工与收藏",
+        "折纸"
+      ],
+      "tags": [
+        "折纸",
+        "纸张",
+        "耐心"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.craft.jigsaw-puzzle",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.bookbinding",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.craft.coin-collecting",
+      "name": "收集一整套纪念币",
+      "summary": "跑遍各地找齐一套纪念币，一枚枚收进册子",
+      "categoryPath": [
+        "手工与收藏",
+        "收藏"
+      ],
+      "tags": [
+        "纪念币",
+        "收藏",
+        "整套"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 3,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.craft.stamp-collecting",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.craft.postcard-collecting",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.craft.stamp-collecting",
+      "name": "集邮入门",
+      "summary": "从家里旧信封上找邮票，慢慢整理成册",
+      "categoryPath": [
+        "手工与收藏",
+        "收藏"
+      ],
+      "tags": [
+        "邮票",
+        "集邮",
+        "整理"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.craft.coin-collecting",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.handwritten-letter",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.craft.postcard-collecting",
+      "name": "收藏一套明信片",
+      "summary": "每去一个地方买一张明信片，慢慢攒成一面墙",
+      "categoryPath": [
+        "手工与收藏",
+        "收藏"
+      ],
+      "tags": [
+        "明信片",
+        "旅行",
+        "收集"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.postcard-to-friend",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.craft.coin-collecting",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.craft.photo-album",
+      "name": "把照片整理成相册",
+      "summary": "把散落各处的照片洗出来，一页页贴进相册",
+      "categoryPath": [
+        "手工与收藏",
+        "整理"
+      ],
+      "tags": [
+        "相册",
+        "照片",
+        "回忆"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.bullet-journal",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.film-photography",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.city.old-street-walk",
+      "name": "逛一条老街",
+      "summary": "沿着有年代感的老街慢慢走，看老店和老房子",
+      "categoryPath": [
+        "城市与场所",
+        "街巷"
+      ],
+      "tags": [
+        "老街",
+        "散步",
+        "烟火气"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.city.morning-market",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.art.street-photography",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.city.museum-day",
+      "name": "逛博物馆一整天",
+      "summary": "挑一个博物馆从开馆逛到闭馆，一个展厅都不落下",
+      "categoryPath": [
+        "城市与场所",
+        "文化场所"
+      ],
+      "tags": [
+        "博物馆",
+        "看展",
+        "学习"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 2,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.art-gallery-visit",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.city.historic-building",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.city.library-afternoon",
+      "name": "去图书馆待一下午",
+      "summary": "找一本书坐在窗边，享受免费安静的一下午",
+      "categoryPath": [
+        "城市与场所",
+        "文化场所"
+      ],
+      "tags": [
+        "图书馆",
+        "阅读",
+        "安静"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 0,
+        "social": 0,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.finish-big-book",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.book-club",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.city.indie-bookstore",
+      "name": "逛一次独立书店",
+      "summary": "在独立书店里翻翻选品，带走一本没听过的书",
+      "categoryPath": [
+        "城市与场所",
+        "文化场所"
+      ],
+      "tags": [
+        "书店",
+        "独立",
+        "淘书"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.city.library-afternoon",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.read-poetry-collection",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.city.city-sightseeing-bus",
+      "name": "坐一次城市观光巴士",
+      "summary": "跳上观光巴士，从车窗把整座城市看一遍",
+      "categoryPath": [
+        "城市与场所",
+        "城市漫游"
+      ],
+      "tags": [
+        "观光巴士",
+        "城市",
+        "风景"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 0,
+        "social": 1,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.city.old-street-walk",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.solo-trip",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.city.city-park-stroll",
+      "name": "逛一次城市公园",
+      "summary": "在公园里看大爷下棋、孩子跑跳，感受城市呼吸",
+      "categoryPath": [
+        "城市与场所",
+        "城市漫游"
+      ],
+      "tags": [
+        "公园",
+        "散步",
+        "烟火气"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.park-picnic",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.morning-walk",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.city.historic-building",
+      "name": "参观一次历史建筑",
+      "summary": "走进一座有故事的建筑，抬头看它精致的细节",
+      "categoryPath": [
+        "城市与场所",
+        "文化场所"
+      ],
+      "tags": [
+        "历史建筑",
+        "建筑",
+        "人文"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.city.museum-day",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.hometown-return",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.city.zoo-visit",
+      "name": "去一次动物园",
+      "summary": "隔着围栏看大象长颈鹿，找回一点童真",
+      "categoryPath": [
+        "城市与场所",
+        "休闲场所"
+      ],
+      "tags": [
+        "动物园",
+        "动物",
+        "亲子"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 2,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.city.aquarium-visit",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.child-birthday",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.city.aquarium-visit",
+      "name": "逛一次水族馆",
+      "summary": "站在海底隧道下，看鱼群从头顶游过去",
+      "categoryPath": [
+        "城市与场所",
+        "休闲场所"
+      ],
+      "tags": [
+        "水族馆",
+        "海底",
+        "亲子"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.city.zoo-visit",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.whale-watching",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.city.planetarium",
+      "name": "去一次天文馆",
+      "summary": "躺在球幕下看星空放映，认识头顶的星座",
+      "categoryPath": [
+        "城市与场所",
+        "科普场所"
+      ],
+      "tags": [
+        "天文馆",
+        "球幕",
+        "星空"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.nature.stargazing",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.city.museum-day",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.city.morning-market",
+      "name": "去一次早市",
+      "summary": "清晨去早市转转，看菜农出摊讨价还价",
+      "categoryPath": [
+        "城市与场所",
+        "街巷"
+      ],
+      "tags": [
+        "早市",
+        "菜场",
+        "烟火气"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.food.wet-market-shopping",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.city.old-street-walk",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.city.art-district",
+      "name": "逛一次艺术区",
+      "summary": "在老厂房改成的艺术区里逛画廊和文创店",
+      "categoryPath": [
+        "城市与场所",
+        "文化场所"
+      ],
+      "tags": [
+        "艺术区",
+        "画廊",
+        "文创"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.art-gallery-visit",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.city.indie-bookstore",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.culture.volunteer-day",
+      "name": "参加一次志愿活动",
+      "summary": "跟公益组织去做一天志愿者，做点实实在在的小事",
+      "categoryPath": [
+        "公益与跨文化",
+        "公益行动"
+      ],
+      "tags": [
+        "志愿者",
+        "公益",
+        "行动"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 2,
+        "social": 2,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.culture.beach-cleanup",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.learn-first-aid",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.culture.blood-donation",
+      "name": "无偿献血一次",
+      "summary": "体检合格后撸起袖子献一次血，帮到需要的人",
+      "categoryPath": [
+        "公益与跨文化",
+        "公益行动"
+      ],
+      "tags": [
+        "献血",
+        "公益",
+        "健康"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.culture.volunteer-day",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.accompany-family-to-clinic",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.culture.donate-books",
+      "name": "给山区孩子捐书",
+      "summary": "把读过的书整理打包，寄给需要它们的山区孩子",
+      "categoryPath": [
+        "公益与跨文化",
+        "公益行动"
+      ],
+      "tags": [
+        "捐书",
+        "阅读",
+        "公益"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 1,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.culture.charity-sale",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.book-club",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.culture.adopt-stray",
+      "name": "领养一只流浪动物",
+      "summary": "去救助站领养一只流浪猫狗，给它一个家",
+      "categoryPath": [
+        "公益与跨文化",
+        "公益行动"
+      ],
+      "tags": [
+        "领养",
+        "流浪动物",
+        "责任"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 5,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.adopt-a-pet",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.culture.volunteer-day",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.culture.beach-cleanup",
+      "name": "参加一次环保清理",
+      "summary": "带上手套和垃圾袋，去河边或海边捡一下午垃圾",
+      "categoryPath": [
+        "公益与跨文化",
+        "公益行动"
+      ],
+      "tags": [
+        "环保",
+        "清理",
+        "志愿"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 2,
+        "social": 2,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.culture.volunteer-day",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.nature.beachcombing",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.culture.learn-sign-language",
+      "name": "学几句当地手语",
+      "summary": "学一套手语日常问候，试着和听障人士打招呼",
+      "categoryPath": [
+        "公益与跨文化",
+        "跨文化"
+      ],
+      "tags": [
+        "手语",
+        "沟通",
+        "包容"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 2,
+        "energy": 2,
+        "social": 1,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.career.learn-a-language",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.culture.international-exchange",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.culture.international-exchange",
+      "name": "参加一次国际交流活动",
+      "summary": "和来自不同国家的人坐在一起聊各自的生活",
+      "categoryPath": [
+        "公益与跨文化",
+        "跨文化"
+      ],
+      "tags": [
+        "国际",
+        "交流",
+        "多元"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 3,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.culture.cultural-exchange-volunteer",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.food.foreign-cuisine",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.culture.international-food-fair",
+      "name": "去一次国际美食节",
+      "summary": "在美食节上尝遍各国小吃，和摊主聊两句",
+      "categoryPath": [
+        "公益与跨文化",
+        "跨文化"
+      ],
+      "tags": [
+        "美食节",
+        "世界",
+        "尝鲜"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 1,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.food.foreign-cuisine",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.culture.international-exchange",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.culture.cultural-exchange-volunteer",
+      "name": "参加一次文化交流志愿",
+      "summary": "给外国朋友介绍本地文化，也听听他们的故事",
+      "categoryPath": [
+        "公益与跨文化",
+        "跨文化"
+      ],
+      "tags": [
+        "文化",
+        "志愿",
+        "交流"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 2,
+        "energy": 1,
+        "social": 3,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.culture.international-exchange",
+          "weight": 0.8
+        },
+        {
+          "type": "complement",
+          "target": "exp.culture.volunteer-day",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.culture.ethnic-village-visit",
+      "name": "体验一次少数民族村寨",
+      "summary": "到村寨里住两天，看不同的民居和手艺",
+      "categoryPath": [
+        "公益与跨文化",
+        "跨文化"
+      ],
+      "tags": [
+        "村寨",
+        "民俗",
+        "旅行"
+      ],
+      "dimensions": {
+        "cost": 3,
+        "time": 3,
+        "energy": 2,
+        "social": 2,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.travel.hometown-return",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.culture.international-food-fair",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.culture.encouragement-card",
+      "name": "给远方陌生人写一张鼓励卡",
+      "summary": "写几句真心话，通过公益组织送到陌生人手里",
+      "categoryPath": [
+        "公益与跨文化",
+        "公益行动"
+      ],
+      "tags": [
+        "卡片",
+        "鼓励",
+        "陌生人"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 0,
+        "social": 1,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.reading.postcard-to-friend",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.reading.handwritten-letter",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.culture.charity-sale",
+      "name": "参加一次义卖",
+      "summary": "把自己做的手工或闲置拿去义卖，把收入捐出去",
+      "categoryPath": [
+        "公益与跨文化",
+        "公益行动"
+      ],
+      "tags": [
+        "义卖",
+        "公益",
+        "分享"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 1,
+        "social": 3,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "all"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.culture.donate-books",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.craft.knit-a-scarf",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.milestone.graduation",
+      "name": "拿到毕业证",
+      "summary": "穿上学位服接过证书，和同学在校园里合影",
+      "categoryPath": [
+        "人生里程碑",
+        "学业"
+      ],
+      "tags": [
+        "毕业",
+        "校园",
+        "证书"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 5,
+        "energy": 2,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.career.job-interview-offer",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.family-portrait",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.milestone.first-apartment",
+      "name": "第一次独立租房搬家",
+      "summary": "签下租约，把自己的东西一件件搬进新家",
+      "categoryPath": [
+        "人生里程碑",
+        "独立"
+      ],
+      "tags": [
+        "租房",
+        "搬家",
+        "独立"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 3,
+        "social": 1,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.deep-clean-home",
+          "weight": 0.4
+        },
+        {
+          "type": "complement",
+          "target": "exp.milestone.first-paycheck",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.milestone.first-paycheck",
+      "name": "领到人生第一份工资",
+      "summary": "第一次用自己的劳动换来收入，请家人吃顿饭",
+      "categoryPath": [
+        "人生里程碑",
+        "职业"
+      ],
+      "tags": [
+        "工资",
+        "第一份工作",
+        "独立"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 3,
+        "energy": 1,
+        "social": 2,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.milestone.first-car",
+          "weight": 0.6
+        },
+        {
+          "type": "prerequisite",
+          "target": "exp.milestone.first-home",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.new-year-eve-dinner",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.milestone.first-car",
+      "name": "买下第一辆车",
+      "summary": "攒够钱提了人生第一辆车，系上安全带开回家",
+      "categoryPath": [
+        "人生里程碑",
+        "消费"
+      ],
+      "tags": [
+        "买车",
+        "第一辆车",
+        "里程碑"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 2,
+        "energy": 1,
+        "social": 1,
+        "risk": 2,
+        "setting": "outdoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.travel.island-roadtrip",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.milestone.get-driver-license",
+          "weight": 0.7
+        },
+        {
+          "type": "conflict",
+          "target": "exp.travel.backpack-budget-trip",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.milestone.first-home",
+      "name": "拥有自己的第一套房",
+      "summary": "办完所有手续，拿到钥匙打开属于自己的门",
+      "categoryPath": [
+        "人生里程碑",
+        "置业"
+      ],
+      "tags": [
+        "买房",
+        "钥匙",
+        "家"
+      ],
+      "dimensions": {
+        "cost": 5,
+        "time": 5,
+        "energy": 3,
+        "social": 2,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.milestone.first-apartment",
+          "weight": 0.6
+        },
+        {
+          "type": "conflict",
+          "target": "exp.travel.backpack-budget-trip",
+          "weight": 0.5
+        },
+        {
+          "type": "conflict",
+          "target": "exp.travel.world-tour",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.milestone.get-married",
+      "name": "结婚成家",
+      "summary": "在亲友见证下交换戒指，开始两个人的家庭生活",
+      "categoryPath": [
+        "人生里程碑",
+        "成家"
+      ],
+      "tags": [
+        "结婚",
+        "婚礼",
+        "家庭"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 4,
+        "energy": 2,
+        "social": 4,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.milestone.new-baby",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.anniversary-date",
+          "weight": 0.7
+        }
+      ]
+    },
+    {
+      "id": "exp.milestone.new-baby",
+      "name": "迎接一个新生命",
+      "summary": "第一次抱起自己的孩子，从此人生多了一份牵挂",
+      "categoryPath": [
+        "人生里程碑",
+        "成家"
+      ],
+      "tags": [
+        "新生",
+        "孩子",
+        "父母"
+      ],
+      "dimensions": {
+        "cost": 4,
+        "time": 5,
+        "energy": 4,
+        "social": 2,
+        "risk": 1,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "complement",
+          "target": "exp.family.child-birthday",
+          "weight": 0.6
+        },
+        {
+          "type": "conflict",
+          "target": "exp.travel.world-tour",
+          "weight": 0.6
+        },
+        {
+          "type": "conflict",
+          "target": "exp.travel.backpack-budget-trip",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.milestone.get-driver-license",
+      "name": "考到驾照",
+      "summary": "练了几个月终于路考通过，拿到属于自己的驾照",
+      "categoryPath": [
+        "人生里程碑",
+        "独立"
+      ],
+      "tags": [
+        "驾照",
+        "驾驶",
+        "考试"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 3,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "both",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "prerequisite",
+          "target": "exp.milestone.first-car",
+          "weight": 0.7
+        },
+        {
+          "type": "similar",
+          "target": "exp.travel.island-roadtrip",
+          "weight": 0.6
+        }
+      ]
+    },
+    {
+      "id": "exp.milestone.first-flight-alone",
+      "name": "第一次独自坐飞机",
+      "summary": "一个人办值机过安检，坐在窗边看云层",
+      "categoryPath": [
+        "人生里程碑",
+        "独立"
+      ],
+      "tags": [
+        "飞行",
+        "独自",
+        "第一次"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 2,
+        "social": 1,
+        "risk": 1,
+        "setting": "outdoor",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.travel.solo-trip",
+          "weight": 0.7
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.green-train-ride",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.milestone.coming-of-age",
+      "name": "完成一次成人礼",
+      "summary": "在仪式上认真许下对未来的承诺，正式长大",
+      "categoryPath": [
+        "人生里程碑",
+        "成长"
+      ],
+      "tags": [
+        "成人礼",
+        "长大",
+        "仪式"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 1,
+        "energy": 1,
+        "social": 3,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.milestone.graduation",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.family.say-i-love-you",
+          "weight": 0.4
+        }
+      ]
+    },
+    {
+      "id": "exp.milestone.first-award",
+      "name": "第一次上台领奖",
+      "summary": "听到自己的名字走上台，接过那份属于你的肯定",
+      "categoryPath": [
+        "人生里程碑",
+        "成长"
+      ],
+      "tags": [
+        "领奖",
+        "肯定",
+        "舞台"
+      ],
+      "dimensions": {
+        "cost": 0,
+        "time": 1,
+        "energy": 1,
+        "social": 3,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "teen"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.career.first-promotion",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.public-speaking",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.milestone.retirement",
+      "name": "正式退休",
+      "summary": "交回工牌办完手续，开始属于自己的慢生活",
+      "categoryPath": [
+        "人生里程碑",
+        "人生阶段"
+      ],
+      "tags": [
+        "退休",
+        "慢生活",
+        "新开始"
+      ],
+      "dimensions": {
+        "cost": 1,
+        "time": 5,
+        "energy": 2,
+        "social": 2,
+        "risk": 0,
+        "setting": "both",
+        "ageRange": "senior"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.ritual.wish-list",
+          "weight": 0.5
+        },
+        {
+          "type": "complement",
+          "target": "exp.travel.world-tour",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.milestone.first-solo-exhibition",
+      "name": "办一次个人作品展",
+      "summary": "把攒了几年的作品挂出来，请朋友来看展",
+      "categoryPath": [
+        "人生里程碑",
+        "创作"
+      ],
+      "tags": [
+        "作品展",
+        "展示",
+        "回顾"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 4,
+        "energy": 2,
+        "social": 3,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.art.art-gallery-visit",
+          "weight": 0.6
+        },
+        {
+          "type": "complement",
+          "target": "exp.career.public-speaking",
+          "weight": 0.5
+        }
+      ]
+    },
+    {
+      "id": "exp.milestone.farewell-party",
+      "name": "给自己办一场告别派对",
+      "summary": "离开一座城市或一份工作前，和这里的人认真道别",
+      "categoryPath": [
+        "人生里程碑",
+        "转折"
+      ],
+      "tags": [
+        "告别",
+        "派对",
+        "仪式"
+      ],
+      "dimensions": {
+        "cost": 2,
+        "time": 2,
+        "energy": 2,
+        "social": 3,
+        "risk": 0,
+        "setting": "indoor",
+        "ageRange": "adult"
+      },
+      "relations": [
+        {
+          "type": "similar",
+          "target": "exp.social.group-trip-organize",
+          "weight": 0.4
+        },
+        {
+          "type": "complement",
+          "target": "exp.ritual.time-capsule",
+          "weight": 0.5
+        }
+      ]
+    }
+  ]
+}

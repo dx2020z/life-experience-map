@@ -1,0 +1,120 @@
+/* 设计 token ·「深空星图」方向（v8，2026-12-20）
+   用户 2026-12-20 反馈：「手机深色模式看不清，字体和圆圈形状看不清、不好看；圆圈点不像星图、没有星空颜色；每个体验要像星星（恒星等各种星），参考宇宙星系图；字体偏小，手机再大一点、电脑也稍微大一点」。
+   立场：深空夜色（近黑蓝底）+ 真实星等/星色感的星点 —— 恒星暖金、想探索冷青、星云暗紫、星尘淡蓝白。
+   对比度（对 #070a14）：正文 #eef3ff 17.79、次级 #b9c4dd 11.30、三级 #8895b3 6.58、辅助 #9fb0d0 9.03、
+   恒星金 #ffd27a 13.88、想探索青 #7fd4ff 12.01、暂缓紫 #b39ddb 8.25、不想探索红 #ff7b7b 7.88。
+   深色文字在星金底 #ffd27a 上 13.88。
+   保留旧变量名做映射（组件仍在引用 --paper/--ink 等），语义已切换为：paper=夜空底、ink=星白文字。 */
+
+:root {
+  /* ---- 深空底与层 ---- */
+  --space: #070a14;
+  --space-2: #0c1222;
+  --space-3: #131b30;
+  --space-4: #1a2440;
+  --line: #1c2740;
+  --line-strong: #2a3856;
+  --rule: #3e4f73; /* 控件/边框边界，3:1+ 对夜空 */
+  --rule-soft: #2a3856;
+
+  /* ---- 星白文字（均匀偏蓝白，保证在深空上高对比） ---- */
+  --star-white: #eef3ff;
+  --star-soft: #b9c4dd;
+  --star-dim: #8895b3;
+  --star-faint: #9fb0d0; /* 辅助说明文字 */
+  --ink-5: #5d6884; /* 仅装饰/不可交互 */
+
+  /* ---- 星色（温度感） ---- */
+  --star-gold: #ffd27a;
+  --star-gold-bright: #ffe3a3;
+  --star-gold-dim: #8a6a2e;
+  --star-cyan: #7fd4ff;
+  --star-violet: #b39ddb;
+  --star-red: #ff7b7b;
+  --star-blue: #7f96c8;
+
+  /* ---- 语义 ---- */
+  --vermilion: #ffb454; /* 兼容名：现在映射为暖金强调（选中） */
+  --vermilion-bright: #ffd27a;
+  --vermilion-dim: #6b5120;
+  --danger: #ff7b7b;
+  --success: #7fd4ff;
+
+  /* ---- 状态显示色 ---- */
+  --st-unlit: #7f96c8;
+  --st-wish: #7fd4ff;
+  --st-lit: #ffd27a;
+  --st-mastered: #ffe3a3;
+  --st-avoid: #ff7b7b;
+  --st-paused: #b39ddb;
+  --st-hidden: #5d6884;
+
+  /* ---- 字体 ---- */
+  --font-serif: 'Songti SC', 'Noto Serif SC', 'Source Han Serif SC', 'STSong', 'SimSun', Georgia, serif;
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Consolas, 'Courier New', monospace;
+
+  /* ---- 圆角 ---- */
+  --radius-sm: 3px;
+  --radius-card: 4px;
+  --radius-drawer: 8px;
+
+  /* ---- 动效 ---- */
+  --duration-instant: 70ms;
+  --duration-fast: 110ms;
+  --duration-moderate: 150ms;
+  --duration-panel: 240ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0.38, 0.9);
+  --ease-enter: cubic-bezier(0, 0, 0.38, 0.9);
+  --ease-exit: cubic-bezier(0.2, 0, 1, 0.9);
+
+  /* ---- 布局 ---- */
+  --topbar-h: 56px;
+  --statusbar-h: 30px;
+  --drawer-w: 360px;
+  --shadow-drawer: 0 6px 32px rgba(0, 0, 0, 0.55);
+
+  /* ---- 兼容别名（旧组件仍引用这些名字） ---- */
+  --paper: var(--space);
+  --paper-2: var(--space-2);
+  --paper-3: var(--space-3);
+  --paper-4: var(--space-4);
+  --ink: var(--star-white);
+  --ink-2: var(--star-soft);
+  --ink-3: var(--star-dim);
+  --ink-4: var(--star-faint);
+  --line-strong: var(--rule);
+  --bg: var(--space);
+  --bg-2: var(--space-2);
+  --bg-3: var(--space-3);
+  --bg-elev: var(--space-4);
+  --text: var(--star-white);
+  --text-2: var(--star-soft);
+  --text-3: var(--star-dim);
+  --text-4: var(--star-faint);
+  --gold: var(--star-gold);
+  --gold-bright: var(--star-gold-bright);
+  --gold-dim: var(--star-gold-dim);
+  --rose: var(--star-gold); /* 关系线/中心「我」：暖金星色 */
+  --love: var(--star-red);
+  --iris: var(--star-violet);
+  --foam: var(--star-cyan);
+  --pine: var(--star-blue);
+  --accent: var(--star-gold);
+  --wish: var(--star-cyan);
+  --mastered: var(--star-gold-bright);
+  --avoid: var(--star-red);
+  --paused: var(--star-violet);
+  --hidden: var(--star-dim);
+  --custom: var(--star-cyan);
+  --font-kai: var(--font-serif);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-moderate: 0ms;
+    --duration-panel: 0ms;
+  }
+}

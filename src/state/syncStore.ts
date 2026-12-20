@@ -1,0 +1,170 @@
+﻿import { create } from 'zustand';
+import type { SyncAdapter, EncryptedEnvelope } from '../sync/SyncAdapter';
+import { decryptJson, encryptJson } from '../sync/crypto';
+import { GistAdapter } from '../sync/GistAdapter';
+import { mergeIntoSnapshot } from '../core/merge';
+import { safeParseVaultSnapshot } from '../core/schema';
+import { deviceSecretsStore } from '../storage/deviceSecrets';
+import { useVaultStore } from './vaultStore';
+import type { VaultSnapshot } from '../core/types';
+
+/**
+ * 同步状态（zustand）：
+ * - 只通过 SyncAdapter 接口操作远端；
+ * - 手动同步 = 拉取（若有 gistId）→ 解密 → 合并 → 写本地 → 若与远端不同则推送；
+ * - 首次（无 gistId）= 直接推送创建新 gist；
+ * - 修改后不自动推送；打开时可选自动拉取（autoPull）。
+ */
+
+export type SyncPhase = 'idle' | 'syncing' | 'ok' | 'error';
+
+interface SyncState {
+  phase: SyncPhase;
+  message: string | null;
+  busy: boolean;
+  autoPullTried: boolean;
+  /** 由同步流程写入的冲突日志（仅本机内存） */
+  conflicts: Array<{ nodeId: string; kind: 'record' | 'customNode'; localUpdatedAt: string; remoteUpdatedAt: string; winner: 'local' | 'remote'; at: string }>;
+  syncNow: () => Promise<void>;
+  pullOnly: () => Promise<void>;
+  clearError: () => void;
+}
+
+function getSecretsStore(): typeof deviceSecretsStore {
+  return deviceSecretsStore;
+}
+
+function makeAdapter(token: string, gistId: string | undefined, onGistId?: (id: string) => void): SyncAdapter {
+  return new GistAdapter({ token, gistId, onGistId });
+}
+
+function parseRemote(remote: unknown): VaultSnapshot | null {
+  const parsed = safeParseVaultSnapshot(remote);
+  return parsed;
+}
+
+export const useSyncStore = create<SyncState>((set) => ({
+  phase: 'idle',
+  message: null,
+  busy: false,
+  autoPullTried: false,
+  conflicts: [],
+
+  clearError: () => set({ phase: 'idle', message: null }),
+
+  pullOnly: async () => {
+    if (useSyncStore.getState().busy) return;
+    const vault = useVaultStore.getState().snapshot;
+    if (!vault) return;
+    const secrets = await getSecretsStore().load();
+    if (!secrets.token) {
+      set({ phase: 'error', message: '还没有配置同步令牌' });
+      return;
+    }
+    const gistId = vault.sync?.gistId;
+    if (!gistId) {
+      set({ phase: 'error', message: '还没有同步编号，请先同步一次或填写已有同步编号' });
+      return;
+    }
+    if (!secrets.passphrase) {
+      set({ phase: 'error', message: '还没有设置同步密码' });
+      return;
+    }
+    set({ busy: true, phase: 'syncing', message: '正在拉取…' });
+    try {
+      const adapter = makeAdapter(secrets.token, gistId);
+      const envelope = await adapter.pull();
+      if (!envelope) {
+        set({ busy: false, phase: 'ok', message: '远端还没有数据' });
+        return;
+      }
+      const remote = await decryptJson<unknown>(envelope, secrets.passphrase);
+      const parsed = parseRemote(remote);
+      if (!parsed) throw new Error('远端数据格式不正确');
+      const local = useVaultStore.getState().snapshot;
+      if (!local) throw new Error('本地数据尚未就绪');
+      const { snapshot, merge } = mergeIntoSnapshot(local, parsed);
+      snapshot.sync = { ...snapshot.sync, lastSyncAt: new Date().toISOString(), lastSyncStatus: 'ok' };
+      useVaultStore.getState().replaceSnapshot(snapshot);
+      set({
+        busy: false,
+        phase: 'ok',
+        message: `已拉取并合并：新增 ${merge.stats.added}，更新 ${merge.stats.updated}，删除 ${merge.stats.removed}`,
+        conflicts: merge.conflicts.map((c) => ({ ...c, at: new Date().toISOString() })),
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '同步失败';
+      set({ busy: false, phase: 'error', message: msg });
+      useVaultStore.getState().updateSync({ lastSyncStatus: 'error' });
+    }
+  },
+
+  syncNow: async () => {
+    if (useSyncStore.getState().busy) return;
+    const vault = useVaultStore.getState().snapshot;
+    if (!vault) return;
+    const secrets = await getSecretsStore().load();
+    if (!secrets.token) {
+      set({ phase: 'error', message: '还没有配置同步令牌' });
+      return;
+    }
+    if (!secrets.passphrase) {
+      set({ phase: 'error', message: '还没有设置同步密码' });
+      return;
+    }
+    set({ busy: true, phase: 'syncing', message: '正在同步…' });
+    let gistId = vault.sync?.gistId;
+    try {
+      const adapter = makeAdapter(secrets.token, gistId, (id) => {
+        gistId = id;
+        useVaultStore.getState().updateSync({ gistId: id });
+      });
+      let local = useVaultStore.getState().snapshot;
+      if (!local) throw new Error('本地数据尚未就绪');
+      let mergedFromRemote = false;
+
+      // 1) 已有 gistId：先拉取并合并
+      if (gistId) {
+        const envelope = await adapter.pull();
+        if (envelope) {
+          const remote = await decryptJson<unknown>(envelope, secrets.passphrase);
+          const parsed = parseRemote(remote);
+          if (!parsed) throw new Error('远端数据格式不正确');
+          const { snapshot, merge } = mergeIntoSnapshot(local, parsed);
+          useVaultStore.getState().replaceSnapshot(snapshot);
+          local = snapshot;
+          mergedFromRemote = true;
+          set({
+            conflicts: merge.conflicts.map((c) => ({ ...c, at: new Date().toISOString() })),
+          });
+          // 合并结果与远端一致则不需要推送
+          if (merge.stats.added === 0 && merge.stats.updated === 0 && merge.stats.removed === 0) {
+            local.sync = { ...local.sync, lastSyncAt: new Date().toISOString(), lastSyncStatus: 'ok' };
+            useVaultStore.getState().replaceSnapshot(local);
+            set({ busy: false, phase: 'ok', message: '已是最新，无需推送' });
+            return;
+          }
+        }
+      }
+
+      // 2) 推送（首次会创建 gist）
+      const envelope: EncryptedEnvelope = await encryptJson(local, secrets.passphrase);
+      await adapter.push(envelope);
+      const now = new Date().toISOString();
+      const updated: VaultSnapshot = {
+        ...local,
+        sync: { ...local.sync, gistId, lastSyncAt: now, lastSyncStatus: 'ok' },
+      };
+      useVaultStore.getState().replaceSnapshot(updated);
+      set({
+        busy: false,
+        phase: 'ok',
+        message: mergedFromRemote ? '已合并并推送' : '已同步',
+      });
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '同步失败';
+      set({ busy: false, phase: 'error', message: msg });
+      useVaultStore.getState().updateSync({ lastSyncStatus: 'error' });
+    }
+  },
+}));

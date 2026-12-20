@@ -1,0 +1,20 @@
+node_modules/
+dist/
+dev-dist/
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*
+*.local
+*.log
+.DS_Store
+Thumbs.db
+
+# 设计迭代过程产物：历史截图与方向稿不进公开仓库（保留本地）
+docs/screenshots*/
+docs/directions/
+docs/02-自我反省.md
+docs/03-大神指令.md
+docs/04-质量自检.md
+aesthetics/
