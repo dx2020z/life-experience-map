@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import type { ExperienceNode, UserRecord } from '../core/types';
 import { recommend } from '../core/recommend';
-import { useUiStore } from '../state/uiStore';
 
 interface RecommendPanelProps {
   nodes: ExperienceNode[];
@@ -10,8 +9,6 @@ interface RecommendPanelProps {
 }
 
 export function RecommendPanel({ nodes, records, onSelect }: RecommendPanelProps) {
-  const selectNode = useUiStore((s) => s.selectNode);
-
   const { litCount, items } = useMemo(() => {
     const litIds = new Set<string>();
     const excluded = new Set<string>();
@@ -21,7 +18,8 @@ export function RecommendPanel({ nodes, records, onSelect }: RecommendPanelProps
         continue;
       }
       if (rec.status === 'lit' || rec.status === 'mastered') litIds.add(rec.nodeId);
-      if (rec.status === 'avoid' || rec.status === 'hidden') excluded.add(rec.nodeId);
+      if (rec.status === 'avoid' || rec.status === 'hidden' || rec.status === 'paused')
+        excluded.add(rec.nodeId);
     }
     const result = recommend({ nodes, litIds, excludedIds: excluded, limit: 12 });
     const byId = new Map(nodes.map((n) => [n.id, n]));
@@ -35,8 +33,8 @@ export function RecommendPanel({ nodes, records, onSelect }: RecommendPanelProps
     return (
       <div className="side-panel__body" data-testid="recommend-panel">
         <div className="empty-state">
-          <div className="empty-state__title">还没有已点亮的体验</div>
-          <div>先在星图里点亮一个你做过的体验，这里会推荐与它相似、互补或可作为下一步的未点亮体验。</div>
+          <div className="empty-state__title">从一颗熟悉的星开始</div>
+          <div>点亮一件你做过的事，就能看到与它相似、互补的体验。</div>
         </div>
       </div>
     );
@@ -45,21 +43,21 @@ export function RecommendPanel({ nodes, records, onSelect }: RecommendPanelProps
   return (
     <div className="side-panel__body" data-testid="recommend-panel">
       <div className="panel-head">
-        <span className="panel-head__title">邻接推荐</span>
+        <span className="panel-head__title">下一颗星</span>
         <span className="panel-head__meta">基于 {litCount} 个已点亮</span>
       </div>
       {items.length === 0 ? (
         <div className="empty-state">暂时没有可推荐的未点亮体验，试试多点亮几个或放宽筛选。</div>
       ) : (
-        items.map(({ rec, node }) => (
+        items.map(({ rec, node }, index) => (
           <button
             key={rec.nodeId}
             className="recommend-item"
             onClick={() => {
-              selectNode(node!.id);
               onSelect(node!.id);
             }}
           >
+            <small className="rec-num">推荐 {String(index + 1).padStart(2, '0')}</small>
             <div className="list-item__name">{node!.name}</div>
             <div className="recommend-item__reason">{rec.reasons.join('；')}</div>
           </button>

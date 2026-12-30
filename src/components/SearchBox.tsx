@@ -1,98 +1,99 @@
-import { useMemo, useState } from 'react';
+import { useState, useMemo, useRef, useEffect } from 'react';
 import type { ExperienceNode } from '../core/types';
-import { useUiStore } from '../state/uiStore';
+import { Icon } from './Icons';
 
-interface SearchBoxProps {
+export function SearchBox({
+  nodes,
+  onPick,
+  onClose,
+}: {
   nodes: ExperienceNode[];
-  onPick: (nodeId: string) => void;
-  compact?: boolean;
-}
-
-/** 顶栏搜索：输入即过滤（150ms 防抖在调用方），回车选中第一条并居中 */
-export function SearchBox({ nodes, onPick, compact = false }: SearchBoxProps) {
-  const search = useUiStore((s) => s.search);
-  const setSearch = useUiStore((s) => s.setSearch);
-  const [local, setLocal] = useState(search);
-  const [focused, setFocused] = useState(false);
-
-  const matches = useMemo(() => {
-    const q = local.trim().toLowerCase();
-    if (!q) return [];
-    return nodes
-      .filter(
-        (n) =>
-          n.name.toLowerCase().includes(q) ||
-          n.tags.some((t) => t.toLowerCase().includes(q)) ||
-          n.categoryPath.some((c) => c.toLowerCase().includes(q)),
-      )
-      .slice(0, 8);
-  }, [nodes, local]);
-
-  function commit(value: string) {
-    setLocal(value);
-    setSearch(value);
-  }
-
+  onPick: (id: string) => void;
+  onClose: () => void;
+}) {
+  const [query, set] = useState('');
+  const [index, highlight] = useState(0);
+  const box = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    box.current?.focus();
+  }, []);
+  const q = query.trim().toLowerCase();
+  const matches = useMemo(
+    () =>
+      q
+        ? nodes
+            .filter((n) =>
+              [n.name, n.summary, ...n.tags, ...n.categoryPath].some((t) =>
+                t.toLowerCase().includes(q),
+              ),
+            )
+            .sort((a, b) => Number(b.name === q) - Number(a.name === q))
+        : [],
+    [nodes, q],
+  );
+  const active = matches[index];
   return (
-    <div style={{ position: 'relative' }}>
-      <div className="search">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" />
-          <path d="M20 20l-3.5-3.5" />
-        </svg>
-        <input
-          aria-label="搜索体验"
-          placeholder={compact ? '搜索体验' : '搜索体验 / 标签 / 分类'}
-          value={local}
-          onChange={(e) => commit(e.target.value)}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setTimeout(() => setFocused(false), 150)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && matches[0]) {
-              onPick(matches[0].id);
-              setFocused(false);
-            }
-            if (e.key === 'Escape') {
-              commit('');
-              setFocused(false);
-            }
-          }}
-        />
-      </div>
-      {focused && matches.length > 0 && (
-        <div
-          style={{
-            position: 'absolute',
-            top: '100%',
-            left: 0,
-            marginTop: 4,
-            width: 260,
-            background: 'var(--bg-3)',
-            border: '1px solid var(--rule)',
-            borderRadius: 2,
-            zIndex: 50,
-            overflow: 'hidden',
-          }}
-        >
-          {matches.map((n) => (
+    <div
+      className="lookup-shade"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div role="search" className="lookup">
+        <div className="search-bar">
+          <Icon name="search" size={22} />
+          <input
+            ref={box}
+            value={query}
+            placeholder="搜索体验、分类或标签"
+            aria-label="搜索体验"
+            role="combobox"
+            aria-expanded={!!matches.length}
+            aria-controls="search-results"
+            aria-activedescendant={active ? 'hit-' + index : undefined}
+            onChange={(e) => {
+              set(e.target.value);
+              highlight(0);
+            }}
+            onKeyDown={(e) => {
+              if (e.nativeEvent.isComposing || !active) return;
+              if (e.key === 'Enter') {
+                onPick(active.id);
+                return;
+              }
+              if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                e.preventDefault();
+                const next =
+                  (index + (e.key === 'ArrowDown' ? 1 : -1) + matches.length) % matches.length;
+                highlight(next);
+                document.getElementById('hit-' + next)?.scrollIntoView({ block: 'nearest' });
+              }
+            }}
+          />
+          <button className="action-icon" aria-label="关闭搜索" onClick={onClose}>
+            <Icon name="x" />
+          </button>
+        </div>
+        <div id="search-results" role="listbox" aria-label="匹配的体验">
+          {matches.map((n, i) => (
             <button
               key={n.id}
+              id={'hit-' + i}
               className="list-item"
-              style={{ margin: 0, borderRadius: 0, border: 'none', borderBottom: '1px solid var(--line)' }}
-              onMouseDown={(e) => {
-                e.preventDefault();
-                onPick(n.id);
-                setFocused(false);
-              }}
+              role="option"
+              aria-selected={i === index}
+              onClick={() => onPick(n.id)}
             >
               <span className="list-item__main">
                 <span className="list-item__name">{n.name}</span>
                 <span className="list-item__sub">{n.categoryPath.join(' / ')}</span>
               </span>
+              <Icon name="arrow" />
             </button>
           ))}
         </div>
-      )}
+        {!!q && !matches.length && <p>当前范围内没找到，试试其他关键词或调整筛选。</p>}
+      </div>
     </div>
   );
 }

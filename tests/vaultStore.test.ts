@@ -1,14 +1,31 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { configureVaultStorage, flushSaveTimer, useVaultStore } from '../src/state/vaultStore';
+import { configureVaultStorage, useVaultStore } from '../src/state/vaultStore';
 import { MemoryStorage } from '../src/storage/IndexedDbStorage';
 import { createDefaultSnapshot } from '../src/storage/defaultSnapshot';
 
 describe('vaultStore', () => {
   beforeEach(async () => {
-    flushSaveTimer();
     useVaultStore.setState({ ready: false, snapshot: null, saveState: 'idle', saveError: null });
     configureVaultStorage(new MemoryStorage(() => createDefaultSnapshot('dev-test')));
     await useVaultStore.getState().init();
+  });
+
+  it('立即发起写入，旧快照完成时不能提前报保存成功', async () => {
+    const backend = new MemoryStorage();
+    const writes: Array<() => void> = [];
+    backend.save = () => new Promise<void>((resolve) => writes.push(resolve));
+    configureVaultStorage(backend);
+    const state = useVaultStore.getState;
+    state().setStatus('exp.a.b', 'wish');
+    state().patchRecord('exp.a.b', { story: '最后一段' });
+    expect(state().saveState).toBe('saving');
+    expect(writes).toHaveLength(2);
+    writes[0]!();
+    await Promise.resolve();
+    expect(state().saveState).toBe('saving');
+    writes[1]!();
+    await Promise.resolve();
+    expect(state().saveState).toBe('saved');
   });
 
   it('init 载入默认快照', () => {
@@ -52,7 +69,15 @@ describe('vaultStore', () => {
       summary: '',
       categoryPath: ['我的体验', '自定义'],
       tags: [],
-      dimensions: { cost: 2, time: 2, energy: 2, social: 2, risk: 1, setting: 'both', ageRange: 'adult' },
+      dimensions: {
+        cost: 2,
+        time: 2,
+        energy: 2,
+        social: 2,
+        risk: 1,
+        setting: 'both',
+        ageRange: 'adult',
+      },
       relations: [],
       createdAt: now,
       updatedAt: now,

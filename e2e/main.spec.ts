@@ -30,7 +30,6 @@ test.describe('人生体验星图 主流程', () => {
     await expect(page.getByRole('status').first()).toContainText('已点亮');
     const story = page.locator('#story');
     await story.fill('第一次看到这样的体验地图');
-    await page.waitForTimeout(300);
     await page.reload();
     await expect(page.getByText('已点亮 1')).toBeVisible();
     // 重新打开同一个节点，故事仍在
@@ -56,7 +55,9 @@ test.describe('人生体验星图 主流程', () => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
     await expect(page.getByTestId('star-map')).toBeVisible();
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - window.innerWidth,
+    );
     expect(overflow).toBeLessThanOrEqual(1);
     await expect(page.getByRole('navigation', { name: '底部导航' })).toBeVisible();
     await page.getByRole('button', { name: '列表', exact: true }).click();

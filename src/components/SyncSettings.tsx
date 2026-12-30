@@ -10,7 +10,15 @@ import { credentialFingerprint } from '../sync/fingerprint';
  * 设置面板：同步配置、导入导出、冲突日志、隐私说明。
  * token 与同步密码只存本机 deviceSecrets，不显示已保存的值。
  */
-export function SettingsPanel() {
+import type { ExperienceNode } from '../core/types';
+import { ContextExport } from './ContextExport';
+export function SettingsPanel({
+  nodes,
+  visible,
+}: {
+  nodes: ExperienceNode[];
+  visible: ExperienceNode[];
+}) {
   const snapshot = useVaultStore((s) => s.snapshot);
   const replaceSnapshot = useVaultStore((s) => s.replaceSnapshot);
   const updateSync = useVaultStore((s) => s.updateSync);
@@ -28,15 +36,36 @@ export function SettingsPanel() {
   const [importMode, setImportMode] = useState<ImportMode>('merge');
 
   const secretsStore = deviceSecretsStore;
+  const [linkExisting, link] = useState(!!snapshot?.sync?.gistId);
+  const [pending, wait] = useState(false);
+  const working = busy || pending || verify.phase === 'checking';
+  const [loaded, loadedSecrets] = useState(false);
+  const [clearAsked, askClear] = useState(false);
+  const [detachAsked, askDetach] = useState(false);
+  async function act(job: () => Promise<void>) {
+    if (working) return;
+    wait(true);
+    try {
+      await job();
+    } catch {
+      pushToast('error', '本机操作未完成，请检查浏览器存储空间并重试。');
+    } finally {
+      wait(false);
+    }
+  }
 
   useEffect(() => {
-    void secretsStore.load().then(async (s: DeviceSecrets) => {
-      setHasToken(Boolean(s.token));
-      setHasPassphrase(Boolean(s.passphrase));
-      setTokenFp(await credentialFingerprint(s.token ?? ''));
-      setPassFp(await credentialFingerprint(s.passphrase ?? ''));
-    });
-  }, [secretsStore]);
+    void secretsStore
+      .load()
+      .then(async (s: DeviceSecrets) => {
+        setHasToken(Boolean(s.token));
+        setHasPassphrase(Boolean(s.passphrase));
+        setTokenFp(await credentialFingerprint(s.token ?? ''));
+        setPassFp(await credentialFingerprint(s.passphrase ?? ''));
+        loadedSecrets(true);
+      })
+      .catch(() => pushToast('error', '读取同步配置失败，请重新打开设置。'));
+  }, [secretsStore, pushToast]);
 
   async function saveSecrets() {
     const current = await secretsStore.load();
@@ -49,6 +78,7 @@ export function SettingsPanel() {
       return;
     }
     await secretsStore.save(next);
+    useSyncStore.setState({ verify: { phase: 'idle', message: null } });
     setToken('');
     setPassphrase('');
     setHasToken(Boolean(next.token));
@@ -60,6 +90,10 @@ export function SettingsPanel() {
 
   async function clearSecrets() {
     await secretsStore.clear();
+    useSyncStore.setState({ verify: { phase: 'idle', message: null } });
+    askClear(false);
+    setToken('');
+    setPassphrase('');
     setHasToken(false);
     setHasPassphrase(false);
     setTokenFp('—');
@@ -68,12 +102,17 @@ export function SettingsPanel() {
   }
 
   function saveGistId() {
-    updateSync({ gistId: gistId.trim() || undefined });
+    if (!gistId.trim()) {
+      pushToast('error', '请先填入同步编号');
+      return;
+    }
+    useSyncStore.setState({ verify: { phase: 'idle', message: null } });
+    updateSync({ gistId: gistId.trim() });
     pushToast('success', '同步编号已保存');
   }
 
   async function copyGistId() {
-    const id = snapshot?.sync?.gistId;
+    const id = gistId.trim();
     if (!id) {
       pushToast('info', '还没有同步编号，先在本机点「立即同步」创建');
       return;
@@ -88,6 +127,10 @@ export function SettingsPanel() {
 
   /** 把屏幕上刚填的令牌/密码/编号一并落盘，避免忘了点保存按钮（同步与自检共用） */
   async function persistDraft(): Promise<boolean> {
+    if ((linkExisting || snapshot?.sync?.gistId) && !gistId.trim()) {
+      pushToast('error', '请填入另一台设备的同步编号');
+      return false;
+    }
     const typedToken = token.trim();
     const typedPass = passphrase;
     if (typedToken || typedPass) {
@@ -101,6 +144,7 @@ export function SettingsPanel() {
         return false;
       }
       await secretsStore.save(next);
+      useSyncStore.setState({ verify: { phase: 'idle', message: null } });
       setToken('');
       setPassphrase('');
       setHasToken(Boolean(next.token));
@@ -118,9 +162,12 @@ export function SettingsPanel() {
   /** 点「立即同步」时，把屏幕上刚填的凭据/编号一并保存 */
   async function handleSyncNow() {
     if (!(await persistDraft())) return;
+    useSyncStore.setState({ verify: { phase: 'idle', message: null } });
     await useSyncStore.getState().syncNow();
     // 首次同步会在远端创建 Gist；编号回填到输入框，方便复制到另一台设备
-    setGistId(useVaultStore.getState().snapshot?.sync?.gistId ?? '');
+    const id = useVaultStore.getState().snapshot?.sync?.gistId ?? '';
+    setGistId(id);
+    if (id) link(true);
   }
 
   /** 只读自检：不写远端，只验证令牌/密码/编号是否能对上同一个远端。
@@ -143,15 +190,20 @@ export function SettingsPanel() {
     try {
       const text = await file.text();
       const incoming = parseImport(text);
+      const snapshot = useVaultStore.getState().snapshot;
       if (!snapshot) return;
       if (importMode === 'overwrite') {
-        const ok = window.confirm('覆盖导入会替换本机全部记录（先自动导出当前数据作为备份），确定继续？');
+        const ok = window.confirm(
+          '覆盖导入会替换本机全部记录（先自动导出当前数据作为备份），确定继续？',
+        );
         if (!ok) return;
         const backup = exportSnapshot(snapshot);
         downloadJson(backup.fileName, backup.content);
       }
       const result = applyImport(snapshot, incoming, importMode);
       replaceSnapshot(result.snapshot);
+      setGistId(result.snapshot.sync?.gistId ?? '');
+      link(!!result.snapshot.sync?.gistId);
       pushToast(
         'success',
         `导入完成（${importMode === 'merge' ? '合并' : '覆盖'}）：新增 ${result.stats.added}，更新 ${result.stats.updated}，删除 ${result.stats.removed}，冲突 ${result.stats.conflicts}`,
@@ -164,115 +216,241 @@ export function SettingsPanel() {
   }
 
   const lastSync = snapshot?.sync?.lastSyncAt;
+  const largeVault = snapshot && new Blob([JSON.stringify(snapshot)]).size >= 512 * 1024;
 
+  const existing = !!snapshot?.sync?.gistId;
+  const configured = existing && hasPassphrase && hasToken;
   return (
-    <div className="side-panel__body" data-testid="settings-panel">
+    <div className="side-panel__body settings" data-testid="settings-panel">
       <div className="panel-head">
-        <span className="panel-head__title">同步</span>
-        <span className="panel-head__meta">你的夜空</span>
+        <span className="panel-head__title">同步与备份</span>
       </div>
-      <p style={{ fontSize: 12, color: 'var(--text-3)', marginTop: 0 }}>
-        数据会先在你本机用同步密码加密（AES-256），再存进一个只有链接的隐藏空间。
-        隐藏空间不等于私密：拿到链接的人也能读到密文，但读不出内容。
-        令牌需要用经典方式生成，只勾选 gist 一项权限即可。
+      <ContextExport nodes={nodes} visible={visible} />
+      <p className="intro">
+        {configured
+          ? '这台设备已保存配置。可以先检查连接，确认两端用的是同一份记录。'
+          : '记录默认保存在本机。想在其他设备继续写，先连接同一个 GitHub 隐藏 Gist。'}
       </p>
-      <div className="field">
-        <label htmlFor="sync-token">同步令牌 {hasToken ? '（已保存）' : ''}</label>
-        <input id="sync-token" type="password" value={token} onChange={(e) => setToken(e.target.value)} placeholder="只保存在本机，不会上传" autoComplete="off" />
-        {hasToken && (
-          <span className="field__hint">
-            本机已存令牌指纹：<code className="fp">{tokenFp}</code>（手机上也应显示同一串，说明填的是同一个令牌）
-          </span>
-        )}
-      </div>
-      <div className="field">
-        <label htmlFor="sync-pass">同步密码 {hasPassphrase ? '（已保存）' : ''}</label>
-        <input id="sync-pass" type="password" value={passphrase} onChange={(e) => setPassphrase(e.target.value)} placeholder="至少 8 位，用于加密你的星图" autoComplete="off" />
-        {hasPassphrase && (
-          <span className="field__hint">
-            本机已存密码指纹：<code className="fp">{passFp}</code>（两台设备必须一致；不一致就会解密失败）
-          </span>
-        )}
-      </div>
-      <div className="field">
-        <label htmlFor="sync-gist">同步编号（首次留空，同步后自动创建）</label>
-        <input id="sync-gist" value={gistId} onChange={(e) => setGistId(e.target.value)} placeholder="可选：已有同步编号" />
-      </div>
-      <div className="row">
-        <button className="btn btn--sm" onClick={() => void saveSecrets()}>
-          保存本机凭据
-        </button>
-        <button className="btn btn--sm" onClick={saveGistId}>
-          保存同步编号
-        </button>
-        <button className="btn btn--sm" onClick={() => void copyGistId()}>
-          复制同步编号
-        </button>
-        <button className="btn btn--sm btn--ghost" onClick={() => void clearSecrets()}>
-          清除本机凭据
-        </button>
-      </div>
-
-      <div className="row" style={{ marginTop: 10 }}>
-        <button className="btn btn--primary" disabled={busy} onClick={() => void handleSyncNow()}>
-          {busy ? '同步中…' : '立即同步'}
-        </button>
-        <button
-          className="btn"
-          data-testid="verify-sync"
-          disabled={verify.phase === 'checking'}
-          onClick={() => void handleVerify()}
-        >
-          {verify.phase === 'checking' ? '检查中…' : '检查连接'}
-        </button>
-        <label className="row" style={{ fontSize: 12, color: 'var(--text-2)' }}>
-          <input
-            type="checkbox"
-            checked={Boolean(snapshot?.sync?.autoPull)}
-            onChange={(e) => updateSync({ autoPull: e.target.checked })}
-          />
-          打开时自动拉取
-        </label>
-      </div>
-      {verify.message && (
-        <p
-          data-testid="verify-result"
-          className={`verify-line ${verify.phase === 'error' ? 'verify-line--error' : verify.phase === 'ok' ? 'verify-line--ok' : ''}`}
-          role="status"
-        >
-          {verify.message}
+      <p className="sync-advice">
+        升级前请在各设备导出备份。关掉旧页面，联网重开，确认手机和电脑都有「导出给
+        AI」再同步。旧版即使只点同步也可能丢失备注和历次经历。
+      </p>
+      {largeVault && (
+        <p className="sync-advice" role="status">
+          本机记录已达到 512 KB，建议先导出备份，再同步。
         </p>
       )}
-      <details className="sync-help">
-        <summary>手机怎么连上同一个夜空？</summary>
-        <ol>
-          <li>电脑上先填好令牌与同步密码，点「立即同步」；首次会自动创建一个同步编号。</li>
-          <li>点「复制同步编号」，在手机打开同一个网址 → 设置。</li>
-          <li>手机上填同一个令牌、同一个同步密码，粘贴同步编号，点「立即同步」。</li>
-          <li>之后勾选「打开时自动拉取」：打开 App 自动取最新；改动后由你在设置里点「立即同步」上传。</li>
-        </ol>
-        <p>令牌和同步密码只存在本机；同步密码不能忘，忘了就读不回已加密的远端数据。</p>
-        <p>
-          不确定两台设备是不是同一套配置？两台都点「检查连接」：都显示「连接正常」且远端记录数一致，就说明通了；
-          再对照「令牌指纹」「密码指纹」两串短码，两台一样才算填对。
+      {!existing && (
+        <div className="way">
+          <button
+            aria-pressed={!linkExisting}
+            onClick={() => {
+              link(false);
+              setGistId('');
+            }}
+          >
+            第一台设备
+          </button>
+          <button aria-pressed={linkExisting} onClick={() => link(true)}>
+            连接已有星图
+          </button>
+        </div>
+      )}
+      <fieldset disabled={working || !loaded}>
+        <details open={!configured} className="subfold">
+          <summary>
+            {configured
+              ? '查看配置与凭据指纹'
+              : '01 ' + (linkExisting ? '使用第一台设备的凭据' : '设置同步凭据')}
+          </summary>
+          <p className="intro">
+            {linkExisting ? (
+              '使用同一个令牌和同步密码，不需要重新生成。'
+            ) : (
+              <>
+                在 GitHub 的开发者设置中生成经典令牌，只勾选 <code>gist</code>。
+                <a href="https://github.com/settings/tokens/new" target="_blank" rel="noreferrer">
+                  前往 GitHub ↗
+                </a>
+              </>
+            )}
+          </p>
+          <div className="field">
+            <label htmlFor="sync-token">
+              同步令牌{' '}
+              {hasToken && (
+                <span>
+                  已保存 <code className="fp">{tokenFp}</code>
+                </span>
+              )}
+            </label>
+            <input
+              id="sync-token"
+              type="password"
+              value={token}
+              onChange={(e) => setToken(e.target.value)}
+              autoComplete="off"
+              placeholder={hasToken ? '留空沿用已保存的令牌' : '粘贴 GitHub 令牌'}
+            />
+          </div>
+          <div className="field">
+            <label htmlFor="sync-pass">
+              同步密码{' '}
+              {hasPassphrase && (
+                <span>
+                  已保存 <code className="fp">{passFp}</code>
+                </span>
+              )}
+            </label>
+            <input
+              id="sync-pass"
+              type="password"
+              value={passphrase}
+              onChange={(e) => setPassphrase(e.target.value)}
+              autoComplete="off"
+              placeholder={hasPassphrase ? '留空沿用已保存的密码' : '至少 8 位，请妥善保管'}
+            />
+          </div>
+          <p className="intro">
+            记录在本机加密后上传。忘记密码将无法解密远端备份。两台设备可以对照上面的短指纹。
+          </p>
+          <div className="row">
+            <button className="btn" onClick={() => void act(saveSecrets)}>
+              保存本机凭据
+            </button>
+            {(hasToken || hasPassphrase) && (
+              <button className="btn btn--ghost" onClick={() => askClear(!clearAsked)}>
+                {clearAsked ? '取消' : '清除本机凭据'}
+              </button>
+            )}
+          </div>
+          {clearAsked && (
+            <button className="btn btn--danger" onClick={() => void act(clearSecrets)}>
+              确认清除本机的令牌与密码
+            </button>
+          )}
+        </details>
+        <div className="sync-id">
+          <h3>
+            {!configured && '02 '}
+            {existing || linkExisting ? '同步编号' : '创建同步编号'}
+          </h3>
+          {existing || linkExisting ? (
+            <>
+              <div className="field">
+                <label htmlFor="sync-gist">填入第一台设备上的编号</label>
+                <input
+                  id="sync-gist"
+                  value={gistId}
+                  onChange={(e) => setGistId(e.target.value)}
+                  placeholder="粘贴同步编号"
+                />
+              </div>
+              <div className="row">
+                <button className="btn" onClick={saveGistId}>
+                  保存同步编号
+                </button>
+                <button className="btn" onClick={() => void copyGistId()}>
+                  复制同步编号
+                </button>
+                {existing && (
+                  <button className="btn btn--ghost" onClick={() => askDetach(!detachAsked)}>
+                    {detachAsked ? '取消' : '断开连接'}
+                  </button>
+                )}
+              </div>
+              {detachAsked && existing && (
+                <div className="restore">
+                  <p>
+                    仅移除本机同步编号并关闭自动拉取。本机记录、远端内容与凭据均保留。请先保存好原编号。
+                  </p>
+                  <button
+                    className="btn btn--danger"
+                    onClick={() => {
+                      updateSync({
+                        gistId: undefined,
+                        autoPull: false,
+                        lastSyncAt: undefined,
+                        lastSyncStatus: undefined,
+                      });
+                      setGistId('');
+                      link(false);
+                      askDetach(false);
+                      useSyncStore.setState({
+                        message: null,
+                        verify: { phase: 'idle', message: null },
+                        conflicts: [],
+                      });
+                    }}
+                  >
+                    确认断开此设备
+                  </button>
+                </div>
+              )}
+            </>
+          ) : (
+            <p className="intro">
+              点「立即同步」生成编号。然后在另一台设备选择「连接已有星图」，填入相同的令牌、密码和编号。
+            </p>
+          )}
+        </div>
+        <h3>
+          {!configured && '03 '}
+          {existing || linkExisting ? '检查并同步' : '第一次同步'}
+        </h3>
+        <div className="row">
+          <button className="btn btn--primary" onClick={() => void act(handleSyncNow)}>
+            {busy ? '同步中…' : '立即同步'}
+          </button>
+          <button className="btn" data-testid="verify-sync" onClick={() => void act(handleVerify)}>
+            {verify.phase === 'checking' ? '检查中…' : '检查连接'}
+          </button>
+        </div>
+        <p className="intro">
+          两项操作都会保存本机输入。「检查连接」只读取远端。修改记录后，请点「立即同步」上传。
         </p>
-      </details>
+        <label className="row">
+          <input
+            type="checkbox"
+            checked={!!snapshot?.sync?.autoPull}
+            onChange={(e) => updateSync({ autoPull: e.target.checked })}
+          />
+          打开时自动拉取，不自动上传
+        </label>
+      </fieldset>
+      {verify.message &&
+        !token &&
+        !passphrase &&
+        gistId.trim() === (snapshot?.sync?.gistId ?? '') && (
+          <p
+            data-testid="verify-result"
+            className={`verify-line ${verify.phase === 'error' ? 'verify-line--error' : verify.phase === 'ok' ? 'verify-line--ok' : ''}`}
+            role="status"
+          >
+            {verify.message}
+          </p>
+        )}
       {message && (
-        <p style={{ fontSize: 12, color: phase === 'error' ? 'var(--danger)' : 'var(--text-2)' }} role="status">
+        <p
+          style={{ fontSize: 14, color: phase === 'error' ? 'var(--danger)' : 'var(--text-2)' }}
+          role="status"
+        >
           {message}
         </p>
       )}
-      <p style={{ fontSize: 11, color: 'var(--text-3)' }}>
-          上次同步：{lastSync ? new Date(lastSync).toLocaleString() : '从未'} · 状态：{syncStatusLabel(snapshot?.sync?.lastSyncStatus)}
+      <p style={{ fontSize: 14, color: 'var(--text-3)' }}>
+        上次同步：{lastSync ? new Date(lastSync).toLocaleString() : '从未'} · 状态：
+        {syncStatusLabel(snapshot?.sync?.lastSyncStatus)}
       </p>
 
       {conflicts.length > 0 && (
         <div className="section">
           <h3 className="section__title">冲突日志（最近 {conflicts.length} 条，保留本地）</h3>
-          <ul style={{ margin: 0, paddingLeft: 16, fontSize: 12, color: 'var(--text-2)' }}>
+          <ul style={{ margin: 0, paddingLeft: 16, fontSize: 14, color: 'var(--text-2)' }}>
             {conflicts.slice(-5).map((c, i) => (
               <li key={`${c.nodeId}-${i}`}>
-                {c.nodeId}：{c.winner === 'local' ? '本地' : '远端'}胜出（{new Date(c.at).toLocaleString()}）
+                {c.nodeId}：{c.winner === 'local' ? '本地' : '远端'}胜出（
+                {new Date(c.at).toLocaleString()}）
               </li>
             ))}
           </ul>
@@ -280,22 +458,27 @@ export function SettingsPanel() {
       )}
 
       <h3 className="section__title" style={{ marginTop: 18 }}>
-        导入 / 导出
+        备份与迁移
       </h3>
       <div className="row">
-        <button className="btn" onClick={handleExport}>
+        <button className="btn" disabled={working} onClick={handleExport}>
           导出备份
         </button>
         <select
           aria-label="导入模式"
           value={importMode}
           onChange={(e) => setImportMode(e.target.value as ImportMode)}
-          style={{ background: 'var(--bg-2)', border: '1px solid var(--rule-soft)', borderRadius: 2, padding: '4px 6px' }}
+          style={{
+            background: 'var(--bg-2)',
+            border: '1px solid var(--rule-soft)',
+            borderRadius: 2,
+            padding: '4px 6px',
+          }}
         >
           <option value="merge">导入：合并（推荐）</option>
           <option value="overwrite">导入：覆盖</option>
         </select>
-        <button className="btn" onClick={() => fileRef.current?.click()}>
+        <button className="btn" disabled={working} onClick={() => fileRef.current?.click()}>
           选择备份文件导入
         </button>
         <input
@@ -305,13 +488,16 @@ export function SettingsPanel() {
           style={{ display: 'none' }}
           onChange={(e) => {
             const f = e.target.files?.[0];
-            if (f) void handleImportFile(f);
+            if (f) void act(() => handleImportFile(f));
           }}
         />
       </div>
-      <p style={{ fontSize: 11, color: 'var(--text-3)' }}>
-        上次导出：{snapshot?.settings.lastExportAt ? new Date(snapshot.settings.lastExportAt).toLocaleString() : '从未'}
-        （导出文件含个人记录，请勿公开）
+      <p style={{ fontSize: 14, color: 'var(--text-3)' }}>
+        上次导出：
+        {snapshot?.settings.lastExportAt
+          ? new Date(snapshot.settings.lastExportAt).toLocaleString()
+          : '从未'}
+        （含个人记录和同步编号，请勿公开。手动布局和个人星座只留在此浏览器，不随备份或同步迁移。）
       </p>
     </div>
   );

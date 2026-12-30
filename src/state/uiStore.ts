@@ -19,7 +19,8 @@ interface UiState {
   /** 手机端详情抽屉（与 selectedNodeId 同步） */
   drawerOpen: boolean;
   /** 桌面端侧栏：'detail' | 'island' | 'filter' | 'recommend' | 'bridge' | 'settings' | null */
-  sidePanel: 'detail' | 'island' | 'filter' | 'recommend' | 'bridge' | 'settings' | null;
+  sidePanel: 'detail' | 'island' | 'filter' | 'recommend' | 'bridge' | 'settings' | 'list' | null;
+  returnPanel: UiState['sidePanel'];
   /** 当前走进的「小岛」（一级分类名）；null = 全景夜空 */
   island: string | null;
   enterIsland: (category: string) => void;
@@ -53,7 +54,8 @@ export const useUiStore = create<UiState>((set) => ({
   showHidden: false,
   mobileTab: 'map',
   drawerOpen: false,
-  sidePanel: 'filter',
+  sidePanel: null,
+  returnPanel: null,
   island: null,
   toasts: [],
   bridgeA: null,
@@ -70,43 +72,55 @@ export const useUiStore = create<UiState>((set) => ({
   enterIsland: (category) =>
     set({
       island: category,
+      sidePanel: null,
       selectedNodeId: null,
       drawerOpen: false,
-      sidePanel: 'island',
+      returnPanel: null,
     }),
   exitIsland: () =>
-    set((s) => ({
+    set({
       island: null,
+      sidePanel: null,
       selectedNodeId: null,
       drawerOpen: false,
-      sidePanel: s.sidePanel === 'island' ? 'filter' : s.sidePanel,
-    })),
-  selectNode: (nodeId) => {
-    if (!nodeId) {
-      set((s) => ({
-        selectedNodeId: null,
-        drawerOpen: false,
-        sidePanel: s.sidePanel === 'detail' ? (s.island ? 'island' : 'filter') : s.sidePanel,
-      }));
-      return;
-    }
-    set({ selectedNodeId: nodeId, drawerOpen: true, sidePanel: 'detail' });
-  },
-  openPanel: (panel) => set({ sidePanel: panel, selectedNodeId: null, drawerOpen: false }),
+      returnPanel: null,
+    }),
+  selectNode: (id) =>
+    set((s) =>
+      id
+        ? {
+            selectedNodeId: id,
+            drawerOpen: true,
+            sidePanel: 'detail',
+            returnPanel: s.sidePanel === 'detail' ? s.returnPanel : s.sidePanel,
+          }
+        : { selectedNodeId: null, drawerOpen: false, sidePanel: null, returnPanel: null },
+    ),
+  openPanel: (panel) =>
+    set({ sidePanel: panel, selectedNodeId: null, drawerOpen: false, returnPanel: null }),
   setSearch: (q) => set({ search: q }),
-  setFilter: (next) => set({ filter: next }),
-  resetFilter: () => set({ filter: { ...EMPTY_FILTER } }),
-  toggleHidden: () => set((s) => ({ showHidden: !s.showHidden })),
+  setFilter: (filter) => set({ filter }),
+  resetFilter: () => set({ filter: { ...EMPTY_FILTER }, showHidden: false }),
+  toggleHidden: () =>
+    set((s) => ({
+      showHidden: !s.showHidden,
+      filter: s.showHidden
+        ? { ...s.filter, statuses: s.filter.statuses.filter((status) => status !== 'hidden') }
+        : s.filter,
+    })),
   setMobileTab: (tab) => set({ mobileTab: tab }),
   closeDrawer: () =>
     set((s) => ({
-      drawerOpen: false,
       selectedNodeId: null,
-      sidePanel: s.island ? 'island' : s.sidePanel === 'detail' ? 'filter' : s.sidePanel,
+      drawerOpen: false,
+      sidePanel: s.sidePanel === 'detail' ? s.returnPanel : null,
+      returnPanel: null,
     })),
   pushToast: (kind, text) => {
     const id = `t${(toastSeq += 1)}`;
-    set((s) => ({ toasts: [...s.toasts, { id, kind, text }] }));
+    set((s) => ({
+      toasts: [...s.toasts.filter((t) => t.kind !== kind || t.text !== text), { id, kind, text }],
+    }));
     setTimeout(() => {
       set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) }));
     }, 3000);

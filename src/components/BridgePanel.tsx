@@ -13,7 +13,7 @@ export function BridgePanel({ nodes, records, onSelect }: BridgePanelProps) {
   const bridgeA = useUiStore((s) => s.bridgeA);
   const bridgeB = useUiStore((s) => s.bridgeB);
   const setBridge = useUiStore((s) => s.setBridge);
-  const selectNode = useUiStore((s) => s.selectNode);
+
   const [query, setQuery] = useState('');
 
   const litNodes = useMemo(() => {
@@ -28,17 +28,39 @@ export function BridgePanel({ nodes, records, onSelect }: BridgePanelProps) {
   const filteredLit = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return litNodes;
-    return litNodes.filter((n) => n.name.toLowerCase().includes(q) || n.categoryPath.some((c) => c.toLowerCase().includes(q)));
+    return litNodes.filter(
+      (n) =>
+        n.name.toLowerCase().includes(q) || n.categoryPath.some((c) => c.toLowerCase().includes(q)),
+    );
   }, [litNodes, query]);
 
   const results = useMemo(() => {
-    if (!bridgeA || !bridgeB) return [];
+    if (
+      !bridgeA ||
+      !bridgeB ||
+      !litNodes.some((n) => n.id === bridgeA) ||
+      !litNodes.some((n) => n.id === bridgeB)
+    )
+      return [];
     const litIds = new Set(litNodes.map((n) => n.id));
     const excluded = new Set<string>();
     for (const rec of Object.values(records)) {
-      if (rec.deletedAt || rec.status === 'avoid' || rec.status === 'hidden') excluded.add(rec.nodeId);
+      if (
+        rec.deletedAt ||
+        rec.status === 'avoid' ||
+        rec.status === 'hidden' ||
+        rec.status === 'paused'
+      )
+        excluded.add(rec.nodeId);
     }
-    return bridgeExplore({ nodes, aId: bridgeA, bId: bridgeB, litIds, excludedIds: excluded, limit: 12 });
+    return bridgeExplore({
+      nodes,
+      aId: bridgeA,
+      bId: bridgeB,
+      litIds,
+      excludedIds: excluded,
+      limit: 12,
+    });
   }, [bridgeA, bridgeB, nodes, records, litNodes]);
 
   const byId = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
@@ -50,17 +72,36 @@ export function BridgePanel({ nodes, records, onSelect }: BridgePanelProps) {
         <span className="panel-head__meta">已点亮 {litNodes.length}</span>
       </div>
       {litNodes.length < 2 ? (
-        <div className="empty-state">至少点亮两个体验，才能找它们之间的空白节点。</div>
+        <div className="empty-state">
+          <div className="empty-state__title">连接两段经历</div>
+          至少点亮两颗星，就可以找到它们之间还没尝试的体验。
+        </div>
       ) : (
         <>
           <div className="field">
-            <label htmlFor="bridge-query">搜索已点亮节点</label>
-            <input id="bridge-query" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="输入名称或分类" />
+            <label htmlFor="bridge-query">查找已点亮的体验</label>
+            <input
+              id="bridge-query"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="输入名称或分类"
+            />
           </div>
           <div className="row" style={{ alignItems: 'flex-start' }}>
-            <NodeSelect label="起点 A" nodes={filteredLit} value={bridgeA} onChange={(v) => setBridge('a', v)} />
-            <NodeSelect label="终点 B" nodes={filteredLit} value={bridgeB} onChange={(v) => setBridge('b', v)} />
+            <NodeSelect
+              label="从这里出发"
+              nodes={litNodes.filter((n) => n.id === bridgeA || filteredLit.includes(n))}
+              value={bridgeA}
+              onChange={(v) => setBridge('a', v)}
+            />
+            <NodeSelect
+              label="到这里去"
+              nodes={litNodes.filter((n) => n.id === bridgeB || filteredLit.includes(n))}
+              value={bridgeB}
+              onChange={(v) => setBridge('b', v)}
+            />
           </div>
+          {bridgeA && bridgeA === bridgeB && <p>请选两颗不同的星。</p>}
           {bridgeA && bridgeB && bridgeA !== bridgeB && (
             <>
               <h3 className="section__title" style={{ marginTop: 10 }}>
@@ -77,7 +118,6 @@ export function BridgePanel({ nodes, records, onSelect }: BridgePanelProps) {
                       key={r.nodeId}
                       className="recommend-item"
                       onClick={() => {
-                        selectNode(node.id);
                         onSelect(node.id);
                       }}
                     >
@@ -109,7 +149,11 @@ function NodeSelect({
   return (
     <div className="field" style={{ flex: 1, minWidth: 120 }}>
       <label>{label}</label>
-      <select value={value ?? ''} onChange={(e) => onChange(e.target.value || null)} aria-label={label}>
+      <select
+        value={value ?? ''}
+        onChange={(e) => onChange(e.target.value || null)}
+        aria-label={label}
+      >
         <option value="">请选择…</option>
         {nodes.map((n) => (
           <option key={n.id} value={n.id}>

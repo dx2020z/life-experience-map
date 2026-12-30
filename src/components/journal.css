@@ -1,0 +1,318 @@
+.export-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 0;
+  color: #ffda93;
+  border-bottom: 1px solid #869dd733;
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.export-link span {
+  font-size: 20px;
+}
+.sync-advice {
+  font-size: 14px;
+  color: #b6c6e2;
+  line-height: 1.7;
+  margin: 10px 0 18px;
+}
+.journal-field {
+  display: grid;
+  gap: 11px;
+  margin: 18px 0 22px;
+}
+.journal-field label,
+.journal-field > span {
+  color: #d9e6fb;
+  font-size: 16px;
+}
+.journal-field textarea,
+.paper-dialog textarea,
+.paper-dialog select,
+.paper-dialog input:not([type='checkbox']),
+.journal-field input:not([type='checkbox']),
+.paper-line select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  line-height: 1.6;
+  font: inherit;
+  font-size: 16px;
+  color: #eff5ff;
+  background: #091326;
+  border: 1px solid #334765;
+  border-radius: 10px;
+  resize: vertical;
+}
+.paper-dialog {
+  width: min(590px, 94vw);
+  max-width: 100%;
+  max-height: 90dvh;
+  margin: auto;
+  border-radius: 20px;
+  border: 1px solid #374963;
+  padding: 0;
+  color: #eff4ff;
+  background: linear-gradient(157deg, #152239, #0a1121 74%);
+  box-shadow: 0 22px 100px #01030bb0;
+  overflow: hidden;
+}
+.paper-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.paper-dialog::backdrop {
+  background: #020714b5;
+  backdrop-filter: blur(6px);
+}
+.paper-dialog > header,
+.paper-dialog > footer,
+.paper-line,
+.favorite,
+.options-grid label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.paper-dialog > header,
+.paper-dialog > footer {
+  padding: 12px 22px;
+  flex: none;
+}
+.paper-dialog > header {
+  justify-content: space-between;
+  border-bottom: 1px solid #b6c8f533;
+}
+.paper-dialog > header button {
+  font-size: 24px;
+  width: 40px;
+  height: 40px;
+}
+.paper-dialog > header h2 {
+  font: 600 23px var(--font-serif);
+  letter-spacing: 0.04em;
+}
+.paper-dialog > footer {
+  border-top: 1px solid #b6c8f533;
+  justify-content: flex-end;
+}
+.paper-dialog > footer span {
+  margin-right: auto;
+  font-size: 14px;
+}
+.paper-dialog > section {
+  overscroll-behavior: contain;
+  padding: 0 22px 20px;
+  min-height: 0;
+  overflow: auto;
+}
+.paper-dialog p {
+  line-height: 1.75;
+  font-size: 15px;
+  color: #bacce6;
+  margin: 12px 0;
+}
+.paper-dialog h3 {
+  font: 600 19px var(--font-serif);
+  color: #ffda93;
+  margin: 20px 0 10px;
+}
+.paper-line label {
+  white-space: nowrap;
+}
+.paper-line select {
+  flex: 1;
+}
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 10px;
+}
+.options-grid label {
+  font-size: 15px;
+  min-height: 44px;
+  line-height: 1.5;
+}
+.options-grid input,
+.favorite input {
+  width: 17px;
+  flex: none;
+  height: 17px;
+  accent-color: #ffd38c;
+}
+.small-choices,
+.paper-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.paper-tabs {
+  margin: 14px 0 4px;
+}
+.paper-tabs button,
+.small-choices button,
+.entry [aria-pressed='true'].status-chip {
+  min-height: 42px;
+  padding: 7px 11px;
+  color: #d0def4;
+  font-size: 15px;
+  border-radius: 9px;
+  border: 1px solid #304562;
+}
+.paper-tabs button {
+  flex: 1;
+}
+.paper-tabs [aria-pressed='true'],
+.small-choices [aria-pressed='true'],
+.entry [aria-pressed='true'].status-chip {
+  color: #ffdc9b;
+  border-color: #b89560;
+  background: #f8c66d1c;
+}
+.paper-dialog textarea[readonly] {
+  font: 15px/1.75 var(--font-sans);
+}
+@media (max-width: 480px) {
+  .paper-dialog > header,
+  .paper-dialog > section,
+  .paper-dialog > footer {
+    padding-inline: 16px;
+  }
+  .paper-tabs button {
+    padding-inline: 5px;
+  }
+  .options-grid label {
+    font-size: 15px;
+    gap: 7px;
+    padding-block: 4px;
+  }
+  .paper-dialog > header h2 {
+    font-size: 21px;
+  }
+}
+
+.visit-book {
+  margin: 10px 0 18px;
+}
+.visit-book .paper-line,
+.sky-film .paper-line {
+  justify-content: space-between;
+}
+.visit-book h3 {
+  font: 600 20px var(--font-serif);
+  color: #ffd792;
+}
+.visit-book article {
+  padding: 12px 0;
+  border-bottom: 1px solid #b3ceff22;
+}
+.visit-book article p,
+.sky-film p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+  margin: 7px 0;
+}
+.visit-book article button {
+  float: right;
+  padding: 5px;
+  color: #ffda93;
+}
+.visit-book article time,
+.sky-film time {
+  font: 15px var(--font-mono);
+  color: #ffe3ad;
+}
+.sky-film {
+  background:
+    linear-gradient(#070a1440, #070a14f5),
+    center/cover url('./MapView/galaxy.svg');
+  border-radius: 14px;
+  border: 1px solid #61769b59;
+  padding: 12px 18px;
+}
+.sky-film svg {
+  width: 100%;
+  display: block;
+}
+.sky-film g {
+  cursor: pointer;
+}
+.sky-film .film-title {
+  font: 600 24px var(--font-serif);
+  margin: 10px 0 4px;
+  color: #f5f7ff;
+  text-align: left;
+}
+.sky-film p {
+  max-height: 110px;
+  overflow: auto;
+}
+.film-control {
+  margin-top: 15px;
+}
+.paper-dialog .paper-line input[type='range'] {
+  padding: 0;
+  accent-color: #ffd78d;
+}
+.wish-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  min-height: 48px;
+  width: 100%;
+  border-bottom: 1px solid #b7caff2a;
+}
+.wish-line small {
+  color: #7fd4ff;
+  flex: none;
+}
+.paper-dialog .export-link span {
+  font-size: 14px;
+}
+
+.film-control .btn,
+.visit-book .btn {
+  white-space: nowrap;
+  flex: none;
+}
+.film-control input {
+  flex: 1;
+  min-width: 20px;
+}
+.folio.journal .folio-cap {
+  background: #0c1526ed;
+  border-radius: inherit;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.folio.journal .side-panel__body {
+  scroll-padding-top: 75px;
+}
+.band-key select {
+  width: 170px;
+  max-width: 45vw;
+  background: #111c33;
+  color: #ffda93;
+  font-size: 14px;
+  padding: 5px;
+  border: 1px solid #375372;
+  border-radius: 8px;
+}
+@container (max-width:440px) {
+  .sky .band-key {
+    font-size: 12px;
+    bottom: 12px;
+  }
+}
+.paper-dialog > header h2 {
+  margin: 5px 0;
+}
+.paper-dialog .options-grid input[type='checkbox'],
+.journal-field input[type='checkbox'] {
+  accent-color: #ffd38c;
+}

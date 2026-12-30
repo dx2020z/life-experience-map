@@ -12,8 +12,19 @@ interface FilterPanelProps {
   onToggleHidden: () => void;
 }
 
-const SETTINGS: Array<'indoor' | 'outdoor' | 'both' | 'virtual'> = ['indoor', 'outdoor', 'both', 'virtual'];
-const AGES: Array<'all' | 'teen' | 'adult' | 'senior' | 'mixed'> = ['all', 'teen', 'adult', 'senior', 'mixed'];
+const SETTINGS: Array<'indoor' | 'outdoor' | 'both' | 'virtual'> = [
+  'indoor',
+  'outdoor',
+  'both',
+  'virtual',
+];
+const AGES: Array<'all' | 'teen' | 'adult' | 'senior' | 'mixed'> = [
+  'all',
+  'teen',
+  'adult',
+  'senior',
+  'mixed',
+];
 const STATUSES: Array<'unlit' | 'wish' | 'lit' | 'mastered' | 'avoid' | 'paused' | 'hidden'> = [
   'unlit',
   'wish',
@@ -49,7 +60,10 @@ export function FilterPanel({ nodes, resultCount, showHidden, onToggleHidden }: 
     return arr.includes(value) ? arr.filter((x) => x !== value) : [...arr, value];
   }
 
-  function rangeRow(label: string, key: 'costMax' | 'timeMax' | 'energyMax' | 'socialMax' | 'riskMax') {
+  function rangeRow(
+    label: string,
+    key: 'costMax' | 'timeMax' | 'energyMax' | 'socialMax' | 'riskMax',
+  ) {
     const value = filter[key];
     return (
       <div className="filter-group">
@@ -65,10 +79,17 @@ export function FilterPanel({ nodes, resultCount, showHidden, onToggleHidden }: 
           step={1}
           value={value === null ? 5 : value}
           aria-label={`${label}上限`}
-          onChange={(e) => update({ [key]: Number(e.target.value) } as Partial<FilterState>)}
+          onChange={(e) =>
+            update({
+              [key]: Number(e.target.value) === 5 ? null : Number(e.target.value),
+            } as Partial<FilterState>)
+          }
         />
         {value !== null && (
-          <button className="btn btn--sm btn--ghost" onClick={() => update({ [key]: null } as Partial<FilterState>)}>
+          <button
+            className="btn btn--sm btn--ghost"
+            onClick={() => update({ [key]: null } as Partial<FilterState>)}
+          >
             清除{label}
           </button>
         )}
@@ -76,7 +97,7 @@ export function FilterPanel({ nodes, resultCount, showHidden, onToggleHidden }: 
     );
   }
 
-  const active = filter !== EMPTY_FILTER;
+  const active = showHidden || JSON.stringify(filter) !== JSON.stringify(EMPTY_FILTER);
 
   return (
     <div className="side-panel__body" data-testid="filter-panel">
@@ -87,7 +108,35 @@ export function FilterPanel({ nodes, resultCount, showHidden, onToggleHidden }: 
 
       <div className="filter-group">
         <div className="filter-group__label">
-          <span>一级分类</span>
+          <span>状态</span>
+        </div>
+        <div className="chips">
+          {STATUSES.map((s) => (
+            <button
+              key={s}
+              className={`chip status-chip-chip ${filter.statuses.includes(s) ? 'chip--active' : ''}`}
+              onClick={() => {
+                if (s === 'hidden' && !showHidden) onToggleHidden();
+                update({ statuses: toggleArray(filter.statuses, s) });
+              }}
+            >
+              <StatusStar status={s} size={14} />
+              {STATUS_META[s].label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="filter-group">
+        <label className="row" style={{ fontSize: 12, color: 'var(--text-2)' }}>
+          <input type="checkbox" checked={showHidden} onChange={onToggleHidden} />
+          显示已隐藏的体验
+        </label>
+      </div>
+
+      <div className="filter-group">
+        <div className="filter-group__label">
+          <span>星团</span>
           {filter.categories.length > 0 && (
             <button className="btn btn--sm btn--ghost" onClick={() => update({ categories: [] })}>
               清除
@@ -116,8 +165,8 @@ export function FilterPanel({ nodes, resultCount, showHidden, onToggleHidden }: 
             </button>
           )}
         </div>
-        <div className="chips" style={{ maxHeight: 96, overflowY: 'auto' }}>
-          {tags.slice(0, 40).map((t) => (
+        <div className="chips" style={{ maxHeight: 156, overflowY: 'auto' }}>
+          {tags.map((t) => (
             <button
               key={t}
               className={`chip ${filter.tags.includes(t) ? 'chip--active' : ''}`}
@@ -169,34 +218,18 @@ export function FilterPanel({ nodes, resultCount, showHidden, onToggleHidden }: 
         </div>
       </div>
 
-      <div className="filter-group">
-        <div className="filter-group__label">
-          <span>状态</span>
-        </div>
-        <div className="chips">
-          {STATUSES.map((s) => (
-            <button
-              key={s}
-              className={`chip status-chip-chip ${filter.statuses.includes(s) ? 'chip--active' : ''}`}
-              onClick={() => update({ statuses: toggleArray(filter.statuses, s) })}
-            >
-              <StatusStar status={s} size={14} />
-              {STATUS_META[s].label}
-            </button>
-          ))}
-        </div>
+      <div className="apply-actions">
+        <button
+          className="btn"
+          onClick={() => resetFilter()}
+          disabled={!active && filter.statuses.length === 0}
+        >
+          重置全部筛选
+        </button>
+        <button className="btn btn--primary" onClick={() => useUiStore.getState().openPanel(null)}>
+          查看 {resultCount} 个体验
+        </button>
       </div>
-
-      <div className="filter-group">
-        <label className="row" style={{ fontSize: 12, color: 'var(--text-2)' }}>
-          <input type="checkbox" checked={showHidden} onChange={onToggleHidden} />
-          在星图中显示已隐藏的节点
-        </label>
-      </div>
-
-      <button className="btn btn--sm" onClick={() => resetFilter()} disabled={!active && filter.statuses.length === 0}>
-        重置全部筛选
-      </button>
     </div>
   );
 }

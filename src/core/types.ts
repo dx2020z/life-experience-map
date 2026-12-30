@@ -80,6 +80,14 @@ export interface UserRecord {
   dates?: string[];
   evidence?: Evidence[];
   wantAgain?: boolean;
+  unsureAgain?: boolean;
+  note?: string;
+  reasons?: Partial<Record<NodeStatus, string>>;
+  interest?: '有点好奇' | '很想做' | '特别期待';
+  company?: '独自' | '朋友' | '家人' | '新认识的人' | '不限';
+  important?: boolean;
+  visits?: { id: string; date: string; story?: string; feeling?: Feeling }[];
+  changes?: { at: string; status: NodeStatus }[];
   createdAt: string;
   /** ISO datetime，LWW 合并依据 */
   updatedAt: string;

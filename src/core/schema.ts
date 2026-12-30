@@ -1,3 +1,4 @@
+import { isValidNodeId } from './ids';
 import { z } from 'zod';
 import type { VaultSnapshot } from './types';
 
@@ -68,6 +69,24 @@ export const userRecordSchema = z.object({
   dates: z.array(z.string()).optional(),
   evidence: z.array(evidenceSchema).optional(),
   wantAgain: z.boolean().optional(),
+  unsureAgain: z.boolean().optional(),
+  note: z.string().max(2000).optional(),
+  reasons: z.partialRecord(nodeStatusSchema, z.string().max(500)).optional(),
+  interest: z.enum(['有点好奇', '很想做', '特别期待']).optional(),
+  company: z.enum(['独自', '朋友', '家人', '新认识的人', '不限']).optional(),
+  important: z.boolean().optional(),
+  visits: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        date: z.iso.date(),
+        story: z.string().max(5000).optional(),
+        feeling: feelingSchema.optional(),
+      }),
+    )
+    .refine((items) => new Set(items.map((v) => v.id)).size === items.length, '经历编号重复')
+    .optional(),
+  changes: z.array(z.object({ at: z.string(), status: nodeStatusSchema })).optional(),
   createdAt: z.string(),
   updatedAt: z.string(),
   deletedAt: z.string().optional(),
@@ -88,15 +107,25 @@ export const syncInfoSchema = z.object({
   autoPull: z.boolean().optional(),
 });
 
-export const vaultSnapshotSchema = z.object({
-  schemaVersion: z.literal(1),
-  exportedAt: z.string().optional(),
-  deviceId: z.string().min(1),
-  records: z.record(z.string(), userRecordSchema),
-  customNodes: z.record(z.string(), customNodeSchema),
-  settings: vaultSettingsSchema,
-  sync: syncInfoSchema.optional(),
-});
+export const vaultSnapshotSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    exportedAt: z.string().optional(),
+    deviceId: z.string().min(1),
+    records: z.record(z.string(), userRecordSchema),
+    customNodes: z.record(z.string(), customNodeSchema),
+    settings: vaultSettingsSchema,
+    sync: syncInfoSchema.optional(),
+  })
+  // Preserve opaque legacy keys. Only addressable stars can be edited by a record ID.
+  // Do not accept any alias that points at a second, existing record.
+  .refine(
+    (v) =>
+      Object.entries(v.records).every(
+        ([id, r]) => id === r.nodeId || (!isValidNodeId(id) && !Object.hasOwn(v.records, r.nodeId)),
+      ) && Object.entries(v.customNodes).every(([id, c]) => id === c.id),
+    '星体编号与记录不一致',
+  );
 
 export type ParsedVaultSnapshot = z.infer<typeof vaultSnapshotSchema>;
 

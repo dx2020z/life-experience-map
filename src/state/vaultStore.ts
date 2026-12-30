@@ -1,5 +1,12 @@
 import { create } from 'zustand';
-import type { CustomNode, NodeStatus, SyncInfo, UserRecord, VaultSettings, VaultSnapshot } from '../core/types';
+import type {
+  CustomNode,
+  NodeStatus,
+  SyncInfo,
+  UserRecord,
+  VaultSettings,
+  VaultSnapshot,
+} from '../core/types';
 import { IndexedDbStorage } from '../storage/IndexedDbStorage';
 import type { VaultStorage } from '../storage/VaultStorage';
 import { createDefaultSnapshot } from '../storage/defaultSnapshot';
@@ -7,11 +14,11 @@ import { createDefaultSnapshot } from '../storage/defaultSnapshot';
 /**
  * 本地库状态（zustand）。
  * 只依赖 VaultStorage 接口，不直接碰 IndexedDB / fetch。
- * 每次修改后自动持久化（debounce 100ms）。
+ * 每次修改立即交给同一 IndexedDB 连接，读写事务按创建顺序执行。
  */
 
 let storage: VaultStorage = new IndexedDbStorage();
-let saveTimer: ReturnType<typeof setTimeout> | null = null;
+let writeRevision = 0;
 
 export function configureVaultStorage(next: VaultStorage): void {
   storage = next;
@@ -78,18 +85,21 @@ export const useVaultStore = create<VaultState>((set, get) => ({
   persistNow: async () => {
     const snap = get().snapshot;
     if (!snap) return;
-    set({ saveState: 'saving' });
+    const revision = ++writeRevision;
+    const current = () => revision === writeRevision && get().snapshot === snap;
+    if (get().saveState !== 'saving') set({ saveState: 'saving' });
     try {
       await storage.save(snap);
-      set({ saveState: 'saved', saveError: null });
+      if (current()) set({ saveState: 'saved', saveError: null });
     } catch (err) {
-      set({ saveState: 'error', saveError: err instanceof Error ? err.message : '保存失败' });
+      if (current())
+        set({ saveState: 'error', saveError: err instanceof Error ? err.message : '保存失败' });
     }
   },
 
   replaceSnapshot: (next) => {
     set({ snapshot: next });
-    scheduleSave(get);
+    void get().persistNow();
   },
 
   setStatus: (nodeId, status) => {
@@ -103,27 +113,39 @@ export const useVaultStore = create<VaultState>((set, get) => ({
         updatedAt: now,
         schemaVersion: 1,
       };
-      return { ...base, nodeId, status, updatedAt: now, deletedAt: undefined, schemaVersion: 1 };
+      const changes =
+        !prev || prev.status !== status
+          ? [...(prev?.changes ?? []), { status, at: now }]
+          : prev.changes;
+      return {
+        ...base,
+        nodeId,
+        status,
+        changes,
+        updatedAt: now,
+        deletedAt: undefined,
+        schemaVersion: 1,
+      };
     });
     set({ snapshot: next });
-    scheduleSave(get);
+    void get().persistNow();
   },
 
   patchRecord: (nodeId, patch) => {
     const snap = get().snapshot;
-    if (!snap) return;
-    const next = touchRecord(snap, nodeId, (prev, now) => {
-      const base: UserRecord = prev ?? {
-        nodeId,
-        status: 'lit',
-        createdAt: now,
-        updatedAt: now,
-        schemaVersion: 1,
-      };
-      return { ...base, ...patch, nodeId, updatedAt: now, schemaVersion: 1 };
-    });
+    const prev = snap?.records[nodeId];
+    // Only an explicit status choice can create or restore a record.
+    if (!snap || !prev || prev.deletedAt) return;
+    const next = touchRecord(snap, nodeId, (_, now) => ({
+      ...prev,
+      ...patch,
+      nodeId,
+      status: prev.status,
+      updatedAt: now,
+      schemaVersion: 1,
+    }));
     set({ snapshot: next });
-    scheduleSave(get);
+    void get().persistNow();
   },
 
   deleteRecord: (nodeId) => {
@@ -140,7 +162,7 @@ export const useVaultStore = create<VaultState>((set, get) => ({
       return { ...base, deletedAt: now, updatedAt: now };
     });
     set({ snapshot: next });
-    scheduleSave(get);
+    void get().persistNow();
   },
 
   upsertCustomNode: (node) => {
@@ -157,7 +179,7 @@ export const useVaultStore = create<VaultState>((set, get) => ({
       schemaVersion: 1,
     };
     set({ snapshot: { ...snap, customNodes: { ...snap.customNodes, [node.id]: next } } });
-    scheduleSave(get);
+    void get().persistNow();
   },
 
   deleteCustomNode: (id) => {
@@ -166,42 +188,29 @@ export const useVaultStore = create<VaultState>((set, get) => ({
     const now = new Date().toISOString();
     const existing = snap.customNodes[id];
     if (!existing) return;
-    const customNodes = { ...snap.customNodes, [id]: { ...existing, updatedAt: now, deletedAt: now } };
+    const customNodes = {
+      ...snap.customNodes,
+      [id]: { ...existing, updatedAt: now, deletedAt: now },
+    };
     // 关联的个人记录一并 tombstone
     const records = { ...snap.records };
     const rec = records[id];
     if (rec) records[id] = { ...rec, updatedAt: now, deletedAt: now };
     set({ snapshot: { ...snap, customNodes, records } });
-    scheduleSave(get);
+    void get().persistNow();
   },
 
   updateSettings: (patch) => {
     const snap = get().snapshot;
     if (!snap) return;
     set({ snapshot: { ...snap, settings: { ...snap.settings, ...patch } } });
-    scheduleSave(get);
+    void get().persistNow();
   },
 
   updateSync: (patch) => {
     const snap = get().snapshot;
     if (!snap) return;
     set({ snapshot: { ...snap, sync: { ...snap.sync, ...patch } } });
-    scheduleSave(get);
+    void get().persistNow();
   },
 }));
-
-function scheduleSave(get: () => VaultState): void {
-  if (saveTimer) clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    saveTimer = null;
-    void get().persistNow();
-  }, 100);
-}
-
-/** 测试用：立即清理定时器 */
-export function flushSaveTimer(): void {
-  if (saveTimer) {
-    clearTimeout(saveTimer);
-    saveTimer = null;
-  }
-}

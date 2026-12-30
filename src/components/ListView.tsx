@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { ExperienceNode } from '../core/types';
 import { useUiStore, STATUS_META } from '../state/uiStore';
-import { statusColor } from '../config/constants';
+import { Celestial } from './MapView/Celestial';
 import type { UserRecord } from '../core/types';
 
 interface ListViewProps {
@@ -27,7 +27,7 @@ export function ListView({ nodes, records, onSelect }: ListViewProps) {
 
   if (filtered.length === 0) {
     return (
-      <div className="empty-state" data-testid="list-empty">
+      <div className="side-panel__body empty-state" data-testid="list-empty">
         <div className="empty-state__title">没有匹配的体验</div>
         <div>换个关键词，或清空筛选条件再试。</div>
       </div>
@@ -45,7 +45,9 @@ export function ListView({ nodes, records, onSelect }: ListViewProps) {
         const status = rec && !rec.deletedAt ? rec.status : 'unlit';
         return (
           <button key={n.id} className="list-item" onClick={() => onSelect(n.id)}>
-            <span className="list-item__dot" style={{ background: statusColor(status) }} />
+            <svg width="42" height="42" viewBox="-24 -24 48 48" aria-hidden="true">
+              <Celestial state={status} kind={1} size={16} />
+            </svg>
             <span className="list-item__main">
               <span className="list-item__name">{n.name}</span>
               <span className="list-item__sub">
