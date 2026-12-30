@@ -224,6 +224,14 @@ export function SettingsPanel({
     <div className="side-panel__body settings" data-testid="settings-panel">
       <div className="panel-head">
         <span className="panel-head__title">同步与备份</span>
+        <a
+          href="https://duanxiao.me/"
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ color: 'var(--text-2)', fontSize: 14, lineHeight: '44px', whiteSpace: 'nowrap' }}
+        >
+          作者主页 ↗
+        </a>
       </div>
       <ContextExport nodes={nodes} visible={visible} />
       <p className="intro">
